@@ -1,0 +1,2213 @@
+/* ==========================================
+   1. КОЛІРНА СИСТЕМА ТА CSS-ЗМІННІ
+   ========================================== */
+
+:root {
+
+    --primary: #102a43;
+    --primary-light: #243b53;
+
+    --accent: #087585;
+    --accent-dark: #065965;
+
+    --bg: #f0f5f9;
+    --surface: #ffffff;
+    --surface-secondary: #e5f1f4;
+
+    --text: #243746;
+    --muted: #526575;
+
+    --visited: #67418a;
+    --border: #c9dce3;
+
+    --font-main: "Segoe UI", Arial, sans-serif;
+    --font-heading: Georgia, "Times New Roman", serif;
+
+    --spacing-small: 0.75rem;
+    --spacing-medium: 1.5rem;
+    --spacing-large: 2.5rem;
+
+    --radius: 12px;
+
+    --shadow: 0 5px 18px rgba(16, 42, 67, 0.08);
+
+}
+
+
+/* ==========================================
+   2. ЗАГАЛЬНІ НАЛАШТУВАННЯ
+   ========================================== */
+
+*,
+*::before,
+*::after {
+
+    box-sizing: border-box;
+
+}
+
+html {
+
+    font-size: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 8rem;
+
+}
+
+body {
+
+    margin: 0;
+    padding: 0;
+
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    font-family: var(--font-main);
+    font-size: 1rem;
+    line-height: 1.75;
+
+    color: var(--text);
+    background-color: var(--bg);
+
+}
+
+
+/* ==========================================
+   3. ВЕБТИПОГРАФІКА
+   ========================================== */
+
+h1,
+h2,
+h3,
+h4 {
+
+    font-family: var(--font-heading);
+    color: var(--primary);
+
+    line-height: 1.3;
+
+    margin-top: 0;
+
+}
+
+h1,
+.sample-h1 {
+
+    font-size: clamp(1.8rem, 4vw, 3rem);
+
+}
+
+h2,
+.sample-h2 {
+
+    font-size: clamp(1.5rem, 3vw, 2.3rem);
+
+}
+
+h3,
+.sample-h3 {
+
+    font-size: clamp(1.2rem, 2vw, 1.65rem);
+
+}
+
+h4,
+.sample-h4 {
+
+    font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+
+}
+
+p {
+
+    margin-top: 0;
+    margin-bottom: 1rem;
+
+    font-size: 1rem;
+
+}
+
+strong {
+
+    font-weight: 700;
+    color: var(--primary);
+
+}
+
+em {
+
+    font-style: italic;
+
+}
+
+.small-text {
+
+    font-size: 0.875rem;
+    color: var(--muted);
+
+}
+
+
+/* ==========================================
+   4. ШАПКА САЙТУ
+   ========================================== */
+
+header {
+
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--accent)
+    );
+
+    color: #ffffff;
+
+    padding: 2.5rem 1rem;
+
+    text-align: center;
+
+}
+
+header h1 {
+
+    color: #ffffff;
+
+    margin: 0 0 0.75rem;
+
+    font-weight: 700;
+
+}
+
+header p {
+
+    color: #ffffff;
+
+    font-size: clamp(1rem, 2vw, 1.2rem);
+
+    margin: 0;
+
+}
+
+
+/* ==========================================
+   5. НАВІГАЦІЙНЕ МЕНЮ
+   ========================================== */
+
+nav {
+
+    position: relative;
+
+    background-color: var(--surface);
+
+    padding: 0.75rem;
+
+    border-bottom: 2px solid var(--accent);
+
+    box-shadow: var(--shadow);
+
+    z-index: 100;
+
+}
+
+nav ul {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: stretch;
+
+    gap: 0.5rem;
+
+    list-style: none;
+
+    margin: 0;
+    padding: 0;
+
+}
+
+nav li {
+
+    margin: 0;
+    padding: 0;
+
+}
+
+nav a,
+nav a:visited {
+
+    display: block;
+
+    padding: 0.85rem 1.2rem;
+
+    color: var(--primary);
+
+    background-color: transparent;
+
+    text-decoration: none;
+
+    font-weight: 600;
+
+    text-align: center;
+
+    border-radius: 8px;
+
+    transition:
+        background-color 0.3s,
+        color 0.3s;
+
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+
+    background-color: var(--primary);
+
+    color: #ffffff;
+
+}
+
+nav a:focus-visible {
+
+    outline: 3px solid var(--accent);
+
+    outline-offset: 3px;
+
+}
+
+
+/* ==========================================
+   6. ОСНОВНИЙ КОНТЕНТ
+   ========================================== */
+
+main {
+
+    flex: 1;
+
+    width: 94%;
+
+    max-width: 1200px;
+
+    margin: 1.5rem auto;
+
+    min-width: 0;
+
+}
+
+.page-title {
+
+    text-align: center;
+
+    margin-bottom: 1rem;
+
+}
+
+.page-description {
+
+    max-width: 850px;
+
+    margin: 0 auto 2rem;
+
+    text-align: center;
+
+    color: var(--muted);
+
+}
+
+
+/* ==========================================
+   7. СЕКЦІЇ ТА КАРТКИ
+   ========================================== */
+
+section,
+.card {
+
+    background-color: var(--surface);
+
+    padding: 1.25rem;
+
+    margin-bottom: 1.5rem;
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+
+    min-width: 0;
+
+    scroll-margin-top: 1rem;
+
+}
+
+section > h2,
+.card > h2 {
+
+    padding-bottom: 0.75rem;
+
+    margin-bottom: 1.5rem;
+
+    border-bottom: 2px solid var(--accent);
+
+}
+
+section > h3 {
+
+    margin-top: 1.5rem;
+
+}
+
+
+/* ==========================================
+   8. ГОЛОВНА СТОРІНКА
+   ========================================== */
+
+.welcome {
+
+    text-align: center;
+
+    padding: 2.5rem 1.5rem;
+
+}
+
+.welcome h2 {
+
+    border-bottom: none;
+
+}
+
+.welcome p {
+
+    max-width: 750px;
+
+    margin: 0 auto 1.5rem;
+
+}
+
+
+/* ==========================================
+   9. СПИСКИ
+   ========================================== */
+
+main ul,
+main ol {
+
+    padding-left: 1.75rem;
+
+}
+
+main li {
+
+    margin-bottom: 0.5rem;
+
+}
+
+main li::marker {
+
+    color: var(--accent);
+
+}
+
+dt {
+
+    font-weight: 700;
+
+    color: var(--primary);
+
+}
+
+dd {
+
+    margin-bottom: 1rem;
+
+}
+
+
+/* ==========================================
+   10. ГІПЕРПОСИЛАННЯ
+   ========================================== */
+
+main a {
+
+    color: var(--accent);
+
+    text-decoration: underline;
+
+    text-underline-offset: 4px;
+
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+
+}
+
+main a:visited {
+
+    color: var(--visited);
+
+}
+
+main a:hover {
+
+    color: var(--accent-dark);
+
+}
+
+a:focus-visible,
+button:focus-visible {
+
+    outline: 3px solid var(--accent);
+
+    outline-offset: 4px;
+
+}
+
+
+/* ==========================================
+   11. КНОПКИ
+   ========================================== */
+
+.button,
+main a.button,
+main a.button:visited,
+button {
+
+    display: inline-block;
+
+    padding: 0.8rem 1.3rem;
+
+    margin: 0.25rem 0;
+
+    background-color: var(--accent);
+
+    color: #ffffff;
+
+    font-family: var(--font-main);
+
+    font-size: 1rem;
+
+    font-weight: 600;
+
+    text-align: center;
+
+    text-decoration: none;
+
+    border: none;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.3s,
+        transform 0.3s;
+
+}
+
+.button:hover,
+main a.button:hover,
+button:hover {
+
+    background-color: var(--accent-dark);
+
+    color: #ffffff;
+
+    transform: translateY(-2px);
+
+}
+
+
+/* ==========================================
+   12. ЦИТАТИ
+   ========================================== */
+
+blockquote {
+
+    margin: 1.5rem 0;
+
+    padding: 1.25rem;
+
+    background-color: var(--surface-secondary);
+
+    border-left: 5px solid var(--accent);
+
+    border-radius: 8px;
+
+    font-style: italic;
+
+    color: var(--primary);
+
+}
+
+
+/* ==========================================
+   13. ЗОБРАЖЕННЯ
+   ========================================== */
+
+img {
+
+    display: block;
+
+    max-width: 100%;
+
+    height: auto;
+
+}
+
+figure {
+
+    margin: 1.5rem auto;
+
+    max-width: 100%;
+
+    text-align: center;
+
+}
+
+figure img {
+
+    margin: 0 auto;
+
+    border: 1px solid var(--border);
+
+    border-radius: 10px;
+
+    box-shadow: var(--shadow);
+
+}
+
+figcaption {
+
+    margin-top: 0.75rem;
+
+    font-size: 0.875rem;
+
+    font-style: italic;
+
+    color: var(--muted);
+
+}
+
+
+/* ==========================================
+   14. АДАПТИВНІ ЗОБРАЖЕННЯ
+   ========================================== */
+
+.responsive-image {
+
+    display: block;
+
+    width: 100%;
+
+    max-width: 900px;
+
+    height: auto;
+
+    margin: 1.5rem auto;
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+
+}
+
+.responsive-figure {
+
+    width: 100%;
+
+    max-width: 900px;
+
+    margin: 1.5rem auto;
+
+}
+
+
+/* ==========================================
+   15. МУЛЬТИМЕДІА
+   ========================================== */
+
+video {
+
+    display: block;
+
+    width: 100%;
+
+    max-width: 800px;
+
+    height: auto;
+
+    margin: 1.5rem auto;
+
+    background-color: #000000;
+
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+
+}
+
+audio {
+
+    display: block;
+
+    width: 100%;
+
+    max-width: 600px;
+
+    margin: 1.5rem auto;
+
+}
+
+
+/* ==========================================
+   16. КАРТКИ ЛАБОРАТОРНИХ РОБІТ
+   ========================================== */
+
+.labs-grid {
+
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 1.25rem;
+
+}
+
+.lab-card {
+
+    display: flex;
+
+    flex-direction: column;
+
+    min-width: 0;
+
+    background-color: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius);
+
+    padding: 1.25rem;
+
+    box-shadow: var(--shadow);
+
+    transition:
+        transform 0.3s,
+        box-shadow 0.3s;
+
+}
+
+.lab-card:hover {
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 10px 25px rgba(16, 42, 67, 0.15);
+
+}
+
+.lab-card h3 {
+
+    margin: 0.75rem 0;
+
+}
+
+.lab-card figure {
+
+    width: 100%;
+
+}
+
+.lab-card img {
+
+    width: 100%;
+
+    aspect-ratio: 16 / 10;
+
+    object-fit: contain;
+
+    background-color: var(--bg);
+
+}
+
+.lab-card .button {
+
+    margin-top: auto;
+
+}
+
+.card-number {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 3rem;
+
+    height: 3rem;
+
+    background-color: var(--surface-secondary);
+
+    color: var(--accent-dark);
+
+    font-weight: 700;
+
+    font-size: 1.2rem;
+
+    border-radius: 8px;
+
+}
+
+
+/* ==========================================
+   17. БЛОКОВА МОДЕЛЬ CSS
+   ========================================== */
+
+.box-model {
+
+    margin: 1.5rem auto;
+
+    padding: 1.5rem;
+
+    max-width: 700px;
+
+    background-color: #f6dfbd;
+
+    border: 2px dashed #c18b35;
+
+    border-radius: 10px;
+
+}
+
+.box-content {
+
+    margin: 1rem;
+
+    padding: 1.5rem;
+
+    background-color: #dceef1;
+
+    border: 5px solid var(--accent);
+
+    text-align: center;
+
+}
+
+.box-content h3 {
+
+    margin-bottom: 1rem;
+
+}
+
+
+/* ==========================================
+   18. ЗВИЧАЙНИЙ ПОТІК ДОКУМЕНТА
+   ========================================== */
+
+.normal-flow {
+
+    display: block;
+
+}
+
+.flow-item {
+
+    display: block;
+
+    background-color: var(--surface-secondary);
+
+    color: var(--primary);
+
+    padding: 1rem;
+
+    margin-bottom: 0.75rem;
+
+    border: 1px solid var(--border);
+
+    border-radius: 8px;
+
+    text-align: center;
+
+    font-weight: 600;
+
+}
+
+
+/* ==========================================
+   19. ПОЗИЦІОНУВАННЯ
+   ========================================== */
+
+.absolute-demo {
+
+    position: relative;
+
+    min-height: 220px;
+
+    padding: 1rem;
+
+    background-color: var(--surface-secondary);
+
+    border: 2px dashed var(--accent);
+
+    border-radius: var(--radius);
+
+}
+
+.absolute-box {
+
+    position: absolute;
+
+    right: 1rem;
+
+    bottom: 1rem;
+
+    max-width: calc(100% - 2rem);
+
+    padding: 1rem;
+
+    background-color: var(--primary);
+
+    color: #ffffff;
+
+    border-radius: 8px;
+
+}
+
+
+/* ==========================================
+   20. ВЛАСТИВІСТЬ DISPLAY
+   ========================================== */
+
+.display-block {
+
+    display: block;
+
+    padding: 1rem;
+
+    margin-bottom: 1rem;
+
+    background-color: var(--primary);
+
+    color: #ffffff;
+
+    border-radius: 8px;
+
+}
+
+.display-inline {
+
+    display: inline;
+
+    background-color: var(--surface-secondary);
+
+    color: var(--primary);
+
+    padding: 0.2rem 0.4rem;
+
+}
+
+.display-inline-block {
+
+    display: inline-block;
+
+    margin: 1rem 0.25rem 0 0;
+
+    padding: 0.75rem;
+
+    background-color: var(--accent);
+
+    color: #ffffff;
+
+    border-radius: 8px;
+
+}
+
+.display-none {
+
+    display: none;
+
+}
+
+
+/* ==========================================
+   21. ВЛАСТИВІСТЬ OVERFLOW
+   ========================================== */
+
+.overflow-demo {
+
+    max-height: 160px;
+
+    overflow: auto;
+
+    padding: 1rem;
+
+    background-color: var(--surface-secondary);
+
+    border: 1px solid var(--border);
+
+    border-radius: 8px;
+
+}
+
+
+/* ==========================================
+   22. FLEXBOX
+   ========================================== */
+
+.comparison-flex,
+.responsive-flex {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 1rem;
+
+    margin: 1.5rem 0;
+
+}
+
+.comparison-flex > div,
+.responsive-flex > div {
+
+    flex: 1 1 0;
+
+    min-width: 0;
+
+    padding: 1.25rem;
+
+    background-color: var(--primary);
+
+    color: #ffffff;
+
+    text-align: center;
+
+    font-weight: 600;
+
+    border-radius: 8px;
+
+}
+
+.comparison-description {
+
+    font-size: 0.875rem;
+
+    color: var(--muted);
+
+}
+
+
+/* ==========================================
+   23. CSS GRID
+   ========================================== */
+
+.comparison-grid,
+.responsive-grid {
+
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 1rem;
+
+    margin: 1.5rem 0;
+
+}
+
+.comparison-grid > div {
+
+    background-color: var(--accent);
+
+    color: #ffffff;
+
+    padding: 1.25rem;
+
+    text-align: center;
+
+    font-weight: 600;
+
+    border-radius: 8px;
+
+}
+
+.responsive-card {
+
+    min-width: 0;
+
+    padding: 1.25rem;
+
+    background-color: var(--surface-secondary);
+
+    border: 1px solid var(--border);
+
+    border-radius: 10px;
+
+}
+
+.responsive-card h3 {
+
+    margin-bottom: 1rem;
+
+}
+
+.responsive-card p:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+/* ==========================================
+   24. ДЕМОНСТРАЦІЯ ТИПОГРАФІКИ
+   ========================================== */
+
+.typography-demo {
+
+    display: grid;
+
+    gap: 1rem;
+
+    margin-top: 1.5rem;
+
+}
+
+.type-sample {
+
+    padding: 1.25rem;
+
+    background-color: var(--bg);
+
+    border: 1px solid var(--border);
+
+    border-radius: 10px;
+
+}
+
+.type-label {
+
+    display: block;
+
+    margin-bottom: 0.75rem;
+
+    font-size: 0.875rem;
+
+    color: var(--muted);
+
+}
+
+.sample-h1,
+.sample-h2,
+.sample-h3,
+.sample-h4 {
+
+    font-family: var(--font-heading);
+
+    font-weight: 700;
+
+    line-height: 1.3;
+
+    color: var(--primary);
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* ==========================================
+   25. КОЛІРНА ПАЛІТРА
+   ========================================== */
+
+.color-palette {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 1rem;
+
+    margin-top: 1.5rem;
+
+}
+
+.color-card {
+
+    min-width: 0;
+
+    background-color: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+}
+
+.color-sample {
+
+    height: 90px;
+
+    border-bottom: 1px solid var(--border);
+
+}
+
+.color-info {
+
+    padding: 0.75rem;
+
+    font-size: 0.875rem;
+
+    overflow-wrap: anywhere;
+
+}
+
+.color-info strong {
+
+    display: block;
+
+    margin-bottom: 0.25rem;
+
+}
+
+.color-primary {
+
+    background-color: var(--primary);
+
+}
+
+.color-accent {
+
+    background-color: var(--accent);
+
+}
+
+.color-background {
+
+    background-color: var(--bg);
+
+}
+
+.color-surface {
+
+    background-color: var(--surface);
+
+}
+
+.color-text {
+
+    background-color: var(--text);
+
+}
+
+.color-muted {
+
+    background-color: var(--muted);
+
+}
+
+.color-visited {
+
+    background-color: var(--visited);
+
+}
+
+.color-border {
+
+    background-color: var(--border);
+
+}
+
+
+/* ==========================================
+   26. ТАБЛИЦІ
+   ========================================== */
+
+.table-wrapper {
+
+    width: 100%;
+
+    max-width: 100%;
+
+    overflow-x: auto;
+
+    margin: 1.5rem 0;
+
+    border: 1px solid var(--border);
+
+    border-radius: 10px;
+
+}
+
+table {
+
+    width: 100%;
+
+    min-width: 550px;
+
+    border-collapse: collapse;
+
+    background-color: var(--surface);
+
+}
+
+caption {
+
+    padding: 1rem;
+
+    font-weight: 700;
+
+    color: var(--primary);
+
+    background-color: var(--surface-secondary);
+
+}
+
+th,
+td {
+
+    padding: 0.85rem;
+
+    border: 1px solid var(--border);
+
+    text-align: left;
+
+}
+
+th {
+
+    background-color: var(--primary);
+
+    color: #ffffff;
+
+}
+
+tbody tr:nth-child(even) {
+
+    background-color: var(--bg);
+
+}
+
+tbody tr:hover {
+
+    background-color: var(--surface-secondary);
+
+}
+
+
+/* ==========================================
+   27. СТАНИ ГІПЕРПОСИЛАНЬ
+   ========================================== */
+
+.link-demo {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 1rem;
+
+    margin: 1.5rem 0;
+
+}
+
+.link-example {
+
+    display: inline-block;
+
+    padding: 0.75rem;
+
+    font-weight: 600;
+
+    border-radius: 6px;
+
+}
+
+.link-normal {
+
+    color: var(--accent);
+
+    text-decoration: underline;
+
+}
+
+.link-visited {
+
+    color: var(--visited);
+
+    text-decoration: underline;
+
+}
+
+.link-hover {
+
+    background-color: var(--accent);
+
+    color: #ffffff;
+
+}
+
+.link-focus {
+
+    color: var(--primary);
+
+    outline: 3px solid var(--accent);
+
+    outline-offset: 3px;
+
+}
+
+
+/* ==========================================
+   28. ІНДИКАТОР РОЗМІРУ ЕКРАНА
+   ========================================== */
+
+.screen-info {
+
+    margin: 1.5rem 0;
+
+    padding: 1.5rem;
+
+    background-color: var(--surface-secondary);
+
+    border-left: 5px solid var(--accent);
+
+    border-radius: 8px;
+
+}
+
+.device-label {
+
+    color: var(--accent-dark);
+
+    font-size: 1.1rem;
+
+    font-weight: 700;
+
+}
+
+.device-label::before {
+
+    content: "Мобільна версія — одна колонка";
+
+}
+
+
+/* ==========================================
+   29. ФОРМИ ТА КОНТАКТИ
+   ========================================== */
+
+form {
+
+    display: grid;
+
+    gap: 1rem;
+
+}
+
+label {
+
+    font-weight: 600;
+
+    color: var(--primary);
+
+}
+
+input,
+textarea,
+select {
+
+    width: 100%;
+
+    padding: 0.85rem;
+
+    font-family: var(--font-main);
+
+    font-size: 1rem;
+
+    color: var(--text);
+
+    background-color: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: 8px;
+
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+
+    outline: 2px solid var(--accent);
+
+    outline-offset: 2px;
+
+}
+
+textarea {
+
+    min-height: 120px;
+
+    resize: vertical;
+
+}
+
+aside {
+
+    padding: 1.25rem;
+
+    background-color: var(--surface-secondary);
+
+    border-radius: var(--radius);
+
+}
+
+
+/* ==========================================
+   30. ПІДВАЛ САЙТУ
+   ========================================== */
+
+footer {
+
+    background-color: var(--primary);
+
+    color: #ffffff;
+
+    text-align: center;
+
+    padding: 1.5rem 1rem;
+
+    margin-top: 2rem;
+
+}
+
+footer p {
+
+    color: #ffffff;
+
+    margin: 0;
+
+    font-size: 0.9rem;
+
+}
+
+
+/* ==========================================
+   31. MOBILE FIRST
+   ПЛАНШЕТНА ВЕРСІЯ — ВІД 768 PX
+   ========================================== */
+
+@media (min-width: 48rem) {
+
+    header {
+
+        padding: 3rem 1.5rem;
+
+    }
+
+    nav {
+
+        position: sticky;
+
+        top: 0;
+
+        padding: 1rem;
+
+    }
+
+    nav ul {
+
+        flex-direction: row;
+
+        justify-content: center;
+
+        align-items: center;
+
+        flex-wrap: wrap;
+
+        gap: 0.75rem;
+
+    }
+
+    main {
+
+        width: 92%;
+
+        margin: 2rem auto;
+
+    }
+
+    section,
+    .card {
+
+        padding: 1.75rem;
+
+        margin-bottom: 2rem;
+
+    }
+
+    .labs-grid,
+    .comparison-grid,
+    .responsive-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+    .comparison-flex,
+    .responsive-flex {
+
+        flex-direction: row;
+
+        flex-wrap: wrap;
+
+    }
+
+    .color-palette {
+
+        grid-template-columns:
+            repeat(4, minmax(0, 1fr));
+
+    }
+
+    .device-label::before {
+
+        content: "Планшетна версія — дві колонки";
+
+    }
+
+    .welcome {
+
+        padding: 3rem;
+
+    }
+
+}
+
+
+/* ==========================================
+   32. КОМП'ЮТЕРНА ВЕРСІЯ — ВІД 1024 PX
+   ========================================== */
+
+@media (min-width: 64rem) {
+
+    header {
+
+        padding: 3.5rem 2rem;
+
+    }
+
+    nav ul {
+
+        gap: 1rem;
+
+    }
+
+    main {
+
+        width: 90%;
+
+        margin: 2.5rem auto;
+
+    }
+
+    section,
+    .card {
+
+        padding: 2rem;
+
+    }
+
+    .labs-grid,
+    .comparison-grid,
+    .responsive-grid {
+
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+    }
+
+    .lab-card {
+
+        padding: 1.5rem;
+
+    }
+
+    .color-palette {
+
+        grid-template-columns:
+            repeat(4, minmax(0, 1fr));
+
+    }
+
+    .device-label::before {
+
+        content: "Комп'ютерна версія — три колонки";
+
+    }
+
+    .welcome {
+
+        padding: 4rem 3rem;
+
+    }
+
+}
+
+
+/* ==========================================
+   33. ДОДАТКОВА АДАПТАЦІЯ МАЛИХ ЕКРАНІВ
+   ========================================== */
+
+@media (max-width: 23.5rem) {
+
+    section,
+    .card {
+
+        padding: 1rem;
+
+    }
+
+    .color-palette {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .box-model {
+
+        padding: 0.5rem;
+
+    }
+
+    .box-content {
+
+        margin: 0.5rem;
+
+        padding: 0.75rem;
+
+    }
+
+    .button {
+
+        width: 100%;
+
+    }
+
+}
+
+
+/* ==========================================
+   34. ДОСТУПНІСТЬ
+   ЗМЕНШЕННЯ АНІМАЦІЙ
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+
+        scroll-behavior: auto !important;
+
+    }
+
+    .lab-card:hover,
+    .button:hover,
+    main a.button:hover {
+
+        transform: none;
+
+    }
+
+}
+
+
+/* ==========================================
+   35. ЛАБОРАТОРНА РОБОТА №9 — ДОСЛІДЖЕННЯ EPUB
+   ========================================== */
+
+.epub-card-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.65rem;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background: var(--surface-secondary);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--primary);
+    line-height: 1.35;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.epub-card-formats,
+.epub-card-branches {
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.epub-card-file {
+    padding: 0.45rem 0.8rem;
+    border-radius: 6px;
+    background: var(--primary);
+    color: var(--surface);
+    font-family: Consolas, monospace;
+    font-size: 1rem;
+}
+
+.epub-section {
+    overflow-wrap: anywhere;
+}
+
+.epub-subtitle {
+    font-weight: 600;
+    color: var(--accent-dark);
+}
+
+.epub-publication {
+    display: grid;
+    gap: 1rem;
+    padding: 1.25rem;
+    background: var(--surface-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.epub-publication h4,
+.epub-publication p:last-child {
+    margin-bottom: 0;
+}
+
+.epub-publication h4 {
+    margin-bottom: 0.75rem;
+}
+
+.epub-version {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1rem;
+    background: var(--primary);
+    color: var(--surface);
+    border-radius: 8px;
+    text-align: center;
+}
+
+.epub-version strong {
+    color: var(--surface);
+    font-size: 1.25rem;
+}
+
+.epub-formats,
+.epub-components,
+.epub-stats,
+.epub-chapters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.epub-formats .button {
+    display: block;
+    margin: 0;
+}
+
+.epub-component {
+    min-width: 0;
+    padding: 1.15rem;
+    background: var(--surface-secondary);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+}
+
+.epub-component h4 {
+    margin-bottom: 0.75rem;
+}
+
+.epub-component p:last-child {
+    margin-bottom: 0;
+}
+
+.epub-metadata {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    margin: 1.5rem 0;
+}
+
+.epub-metadata > div {
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+}
+
+.epub-metadata dd {
+    margin: 0.3rem 0 0;
+}
+
+.epub-table {
+    min-width: 650px;
+    overflow-wrap: normal;
+}
+
+.epub-table tbody th {
+    background: transparent;
+    color: var(--primary);
+}
+
+.epub-stats > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-align: center;
+}
+
+.epub-stats strong {
+    color: var(--accent-dark);
+    font-size: 1.8rem;
+    line-height: 1.2;
+}
+
+.epub-reading-order {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    padding-left: 1.75rem;
+    margin: 1.5rem 0;
+}
+
+.epub-reading-order li {
+    min-width: 0;
+    padding: 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface-secondary);
+}
+
+.epub-reading-order code {
+    display: block;
+    font-size: 0.875rem;
+}
+
+.epub-section code {
+    font-family: Consolas, "Courier New", monospace;
+}
+
+.epub-code,
+.epub-tree {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    padding: 1rem;
+    margin: 1.5rem 0;
+    background: var(--primary);
+    color: var(--surface);
+    border-radius: var(--radius);
+    font-family: Consolas, "Courier New", monospace;
+    font-size: clamp(0.75rem, 1.5vw, 0.95rem);
+    line-height: 1.6;
+    text-align: left;
+    white-space: pre;
+    overflow-wrap: normal;
+}
+
+.epub-code:focus-visible,
+.epub-tree:focus-visible,
+.epub-section .table-wrapper:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.epub-tree-figure {
+    margin: 1.5rem 0;
+}
+
+/* Адаптивність за контрольними точками лабораторної роботи №8 */
+@media (min-width: 48rem) {
+    .epub-publication {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 12rem);
+        align-items: center;
+    }
+    .epub-formats,
+    .epub-chapters {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .epub-components,
+    .epub-metadata,
+    .epub-stats,
+    .epub-reading-order {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 64rem) {
+    .epub-components,
+    .epub-stats,
+    .epub-reading-order {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+/* ==========================================
+   36. ДОСТУПНІСТЬ І НАВІГАЦІЯ
+   ========================================== */
+
+.skip-link,
+.skip-to-content {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 1000;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #102a43;
+    font-weight: 700;
+    transform: translateY(-200%);
+}
+
+.skip-link:focus,
+.skip-to-content:focus {
+    transform: translateY(0);
+    outline: 3px solid #102a43;
+    outline-offset: 3px;
+}
+
+summary:focus-visible,
+video:focus-visible,
+audio:focus-visible,
+[tabindex="0"]:focus-visible {
+    outline: 3px solid #087585;
+    outline-offset: 3px;
+}
+
+#main-content:focus-visible {
+    outline: 3px solid #102a43;
+    outline-offset: 4px;
+}
+
+@media (max-width: 47.99rem) {
+    html {
+        scroll-padding-top: 1rem;
+    }
+    nav.sticky-nav {
+        position: relative;
+    }
+}
+
+@media (min-width: 48rem) {
+    nav.sticky-nav {
+        position: sticky;
+        top: 0;
+    }
+}
+
+/* ==========================================
+   37. ЛАБОРАТОРНІ РОБОТИ №12–13
+   ЛОКАЛЬНІ СТИЛІ З ФІНАЛЬНОГО LABS.HTML
+   ========================================== */
+
+/* ЛР №12: локальне оформлення доступної порівняльної таблиці. */
+:is(#lab12-accessibility, #lab13-validation) .lab12-audit-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    margin: 1rem 0 1.5rem;
+    border: 1px solid #526b7e;
+    border-radius: 8px;
+}
+:is(#lab12-accessibility, #lab13-validation) .lab12-audit-scroll:focus-visible {
+    outline: 3px solid #087e8b;
+    outline-offset: 3px;
+}
+:is(#lab12-accessibility, #lab13-validation) .lab12-audit-table {
+    width: 100%;
+    min-width: 44rem;
+    border-collapse: collapse;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #243746;
+    background: #fff;
+}
+:is(#lab12-accessibility, #lab13-validation) .lab12-audit-table caption {
+    padding: .8rem;
+    text-align: left;
+    font-weight: 700;
+    color: #102a43;
+    background: #e7f3f3;
+}
+:is(#lab12-accessibility, #lab13-validation) .lab12-audit-table th,
+:is(#lab12-accessibility, #lab13-validation) .lab12-audit-table td {
+    padding: .75rem;
+    border: 1px solid #718595;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: break-word;
+}
+:is(#lab12-accessibility, #lab13-validation) .lab12-audit-table thead th {
+    color: #fff;
+    background: #102a43;
+}
+:is(#lab12-accessibility, #lab13-validation) .lab12-audit-table tbody th {
+    color: #102a43;
+    background: #e7f3f3;
+    font-weight: 700;
+}
+:is(#lab12-accessibility, #lab13-validation) .lab12-audit-table tbody td {
+    color: #243746;
+    background: #fff;
+}
+:is(#lab12-accessibility, #lab13-validation) .lab12-audit-table tbody tr:nth-child(even) td {
+    background: #f1f6f8;
+}
+#lab13-validation { scroll-margin-top: 7rem; }
+#lab13-validation .lab13-illustration img {
+    display: block; width: 100%; max-width: 800px; height: auto; margin: 0 auto;
+}
+
+
+/* ==========================================
+   38. ЛАБОРАТОРНА РОБОТА №14
+   ПІДСУМКОВЕ ЕЛЕКТРОННЕ ПОРТФОЛІО
+   ========================================== */
+
+/* Інформаційні блоки електронного резюме */
+#main-content > .card {
+    margin-bottom: 28px;
+    padding: 32px;
+    border-radius: 14px;
+    min-width: 0;
+}
+
+/* Профіль автора */
+#main-content #profile {
+    text-align: center;
+    padding: 40px 30px;
+}
+
+#profile h2 {
+    color: #102a43;
+    font-size: clamp(28px, 4vw, 36px);
+    margin-bottom: 20px;
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+#profile p {
+    line-height: 1.8;
+    margin: 0 auto 18px;
+    max-width: 750px;
+}
+
+#profile strong {
+    color: #087585;
+}
+
+/* Кнопки головної сторінки */
+#profile .button {
+    display: inline-block;
+    margin: 6px;
+    padding: 14px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    max-width: 100%;
+    white-space: normal;
+}
+
+/* Освіта, професійні навички, інструменти та контакти */
+#education,
+#professional-skills,
+#tools,
+#contact-information {
+    background-color: #ffffff;
+    border: 1px solid #d5e2e8;
+}
+
+#education h2,
+#professional-skills h2,
+#tools h2,
+#contact-information h2 {
+    color: #102a43;
+    border-bottom: 2px solid #087585;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+}
+
+/* Списки та доступність клавіатурної навігації */
+#main-content ul {
+    padding-left: 25px;
+    line-height: 1.8;
+}
+
+#main-content li {
+    margin-bottom: 8px;
+}
+
+#main-content a:focus-visible {
+    outline: 3px solid #102a43;
+    outline-offset: 4px;
+}
+
+#main-content p,
+#main-content li,
+#main-content dd {
+    overflow-wrap: anywhere;
+}
+
+/* Адаптивність електронного резюме */
+@media (max-width: 768px) {
+    #main-content > .card,
+    #main-content #profile {
+        padding: 22px 18px;
+        margin-bottom: 20px;
+    }
+
+    #profile h2 {
+        font-size: 28px;
+    }
+
+    #profile .button {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        margin: 10px 0;
+        text-align: center;
+    }
+}
+
+@media (max-width: 376px) {
+    #main-content > .card,
+    #main-content #profile {
+        padding: 18px 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skip-link,
+    .skip-to-content {
+        transition: none;
+    }
+}

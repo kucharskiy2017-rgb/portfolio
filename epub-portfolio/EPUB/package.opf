@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package xmlns="http://www.idpf.org/2007/opf"
+         xmlns:dc="http://purl.org/dc/elements/1.1/"
+         version="3.0"
+         unique-identifier="book-id"
+         xml:lang="uk">
+
+    <!-- МЕТАДАНІ ЕЛЕКТРОННОГО ВИДАННЯ -->
+
+    <metadata>
+
+        <dc:identifier id="book-id">
+            urn:uuid:4e83c21a-6931-4c62-9026-202612050010
+        </dc:identifier>
+
+        <dc:title>Спортивне та цифрове портфоліо</dc:title>
+
+        <dc:creator>Богдан Кучарський</dc:creator>
+
+        <dc:language>uk</dc:language>
+
+        <dc:publisher>
+            Національний університет «Львівська політехніка»
+        </dc:publisher>
+
+        <dc:date>2026-12-05</dc:date>
+
+        <dc:subject>
+            Веброзробка, дизайн та електронні видання
+        </dc:subject>
+
+        <dc:description>
+            Персональне електронне портфоліо студента
+            групи ММ-21СП, створене у форматі EPUB 3.0.
+            Видання оптимізовано для адаптивного
+            reflowable-компонування.
+        </dc:description>
+
+        <meta property="dcterms:modified">2026-12-06T17:18:47Z</meta>
+
+
+        <!-- МОДЕЛЬ КОМПОНУВАННЯ EPUB -->
+
+        <meta property="rendition:layout">reflowable</meta>
+
+
+        <!-- МЕТАДАНІ ДОСТУПНОСТІ -->
+
+        <meta property="schema:accessMode">textual</meta>
+
+        <meta property="schema:accessMode">visual</meta>
+
+        <meta property="schema:accessModeSufficient">
+            textual,visual
+        </meta>
+
+        <meta property="schema:accessibilityFeature">
+            alternativeText
+        </meta>
+
+        <meta property="schema:accessibilityFeature">
+            tableOfContents
+        </meta>
+
+        <meta property="schema:accessibilityFeature">
+            structuralNavigation
+        </meta>
+
+        <meta property="schema:accessibilityFeature">
+            readingOrder
+        </meta>
+
+        <meta property="schema:accessibilityFeature">
+            displayTransformability
+        </meta>
+
+        <meta property="schema:accessibilityHazard">
+            none
+        </meta>
+
+        <meta property="schema:accessibilitySummary">
+            Електронне видання містить структурований текст,
+            інтерактивний зміст, внутрішні гіперпосилання
+            та графічні ілюстрації з альтернативним текстом.
+
+            Використовується адаптивна модель компонування
+            Reflowable Layout, яка забезпечує автоматичне
+            перенесення тексту при зміні розміру шрифту
+            та ширини області перегляду.
+
+            Для оформлення застосовано відносні одиниці
+            вимірювання та гнучке масштабування зображень.
+
+            Ілюстрації мають короткі підписи, але не містять
+            розгорнутих текстових описів.
+            У темному режимі можливе зниження контрастності.
+            Повна відповідність стандартам доступності
+            не перевірялася.
+        </meta>
+
+    </metadata>
+
+
+    <!-- ПЕРЕЛІК РЕСУРСІВ ЕЛЕКТРОННОГО ВИДАННЯ -->
+
+    <manifest>
+
+        <!-- Графічна обкладинка -->
+
+        <item id="cover-image"
+              href="images/cover.jpg"
+              media-type="image/jpeg"
+              properties="cover-image"/>
+
+
+        <!-- Ілюстрації лабораторних робіт -->
+
+        <item id="lab4-image"
+              href="images/lab4.png"
+              media-type="image/png"/>
+
+        <item id="lab8-image"
+              href="images/lab8.png"
+              media-type="image/png"/>
+
+        <item id="lab9-image"
+              href="images/lab9.png"
+              media-type="image/png"/>
+
+
+        <!-- Оптимізована таблиця стилів -->
+
+        <item id="css"
+              href="styles/book.css"
+              media-type="text/css"/>
+
+
+        <!-- XHTML-документ обкладинки -->
+
+        <item id="cover"
+              href="text/cover.xhtml"
+              media-type="application/xhtml+xml"/>
+
+
+        <!-- Інтерактивний навігаційний зміст -->
+
+        <item id="nav"
+              href="text/nav.xhtml"
+              media-type="application/xhtml+xml"
+              properties="nav"/>
+
+
+        <!-- Інформаційний розділ -->
+
+        <item id="about"
+              href="text/about.xhtml"
+              media-type="application/xhtml+xml"/>
+
+
+        <!-- Проєкти та лабораторні роботи -->
+
+        <item id="projects"
+              href="text/projects.xhtml"
+              media-type="application/xhtml+xml"/>
+
+    </manifest>
+
+
+    <!-- ПОСЛІДОВНІСТЬ ЧИТАННЯ -->
+
+    <spine>
+
+        <itemref idref="cover"/>
+
+        <itemref idref="nav"/>
+
+        <itemref idref="about"/>
+
+        <itemref idref="projects"/>
+
+    </spine>
+
+</package>

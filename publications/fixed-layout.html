@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Демонстрація Fixed Layout</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: #eaf4f6;
+            font-family: Georgia, serif;
+        }
+
+        .heading {
+            text-align: center;
+            color: #102b46;
+        }
+
+        .description {
+            text-align: center;
+            color: #526575;
+            line-height: 1.5;
+        }
+
+        .fixed-page {
+            width: 100%;
+            max-width: 600px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            box-shadow: 0 4px 15px #b7cbd3;
+        }
+
+        .fixed-page svg {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .note {
+            text-align: center;
+            color: #087e8b;
+            font-size: 14px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h1 class="heading">Fixed Layout</h1>
+
+    <p class="description">
+        Демонстрація фіксованого компонування
+        електронного видання
+    </p>
+
+    <div class="fixed-page">
+
+        <svg xmlns="http://www.w3.org/2000/svg"
+             viewBox="0 0 600 800"
+             role="img"
+             aria-label="Демонстраційна сторінка Fixed Layout">
+
+            <!-- Фон сторінки -->
+
+            <rect width="600" height="800"
+                  fill="#ffffff"/>
+
+            <!-- Верхній блок -->
+
+            <rect width="600" height="150"
+                  fill="#102b46"/>
+
+            <text x="300" y="45"
+                  text-anchor="middle"
+                  font-size="20"
+                  fill="#ffffff">
+                Спортивне та цифрове портфоліо
+            </text>
+
+            <text x="300" y="88"
+                  text-anchor="middle"
+                  font-size="29"
+                  font-weight="bold"
+                  fill="#ffffff">
+                Лабораторна робота №4
+            </text>
+
+            <text x="300" y="120"
+                  text-anchor="middle"
+                  font-size="18"
+                  fill="#eaf4f6">
+                Колірна система вебпортфоліо
+            </text>
+
+            <!-- Основний заголовок -->
+
+            <text x="35" y="195"
+                  font-size="24"
+                  font-weight="bold"
+                  fill="#087e8b">
+                Опис проєкту
+            </text>
+
+            <line x1="35" y1="210"
+                  x2="565" y2="210"
+                  stroke="#087e8b"/>
+
+            <!-- Текстовий блок -->
+
+            <text x="35" y="245"
+                  font-size="18"
+                  fill="#243746">
+
+                <tspan x="35" dy="0">
+                    Розроблення колірного оформлення
+                </tspan>
+
+                <tspan x="35" dy="28">
+                    персонального вебсайту, визначення
+                </tspan>
+
+                <tspan x="35" dy="28">
+                    основних та додаткових кольорів.
+                </tspan>
+
+            </text>
+
+            <!-- Графічна ілюстрація -->
+
+            <image
+                href="../epub-portfolio/EPUB/images/lab4.png"
+                x="35"
+                y="325"
+                width="530"
+                height="300"
+                preserveAspectRatio="xMidYMid meet"/>
+
+            <!-- Підпис зображення -->
+
+            <text x="300" y="650"
+                  text-anchor="middle"
+                  font-size="16"
+                  font-style="italic"
+                  fill="#526575">
+                Рис. 1. Колірне оформлення вебпортфоліо
+            </text>
+
+            <!-- Нижній інформаційний блок -->
+
+            <rect x="35" y="675"
+                  width="530" height="75"
+                  rx="8" fill="#eaf4f6"/>
+
+            <text x="50" y="705"
+                  font-size="18"
+                  font-weight="bold"
+                  fill="#102b46">
+                Використані технології:
+            </text>
+
+            <text x="50" y="733"
+                  font-size="17"
+                  fill="#243746">
+                HTML, CSS, Visual Studio Code.
+            </text>
+
+            <!-- Номер сторінки -->
+
+            <text x="300" y="780"
+                  text-anchor="middle"
+                  font-size="15"
+                  fill="#526575">
+                1
+            </text>
+
+        </svg>
+
+    </div>
+
+    <p class="note">
+        Фіксована система координат: 600 × 800 px.
+        При зміні ширини вікна композиція зберігається.
+    </p>
+
+</body>
+</html>

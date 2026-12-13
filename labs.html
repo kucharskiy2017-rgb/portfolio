@@ -1,0 +1,2681 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Лабораторні роботи — Спортивне та цифрове портфоліо
+    </title>
+
+    <meta name="description" content="Лабораторні роботи Богдана Кучарського з веброзробки, адаптивної верстки, створення, доступності та валідації електронних видань EPUB.">
+    <link rel="stylesheet" href="css/portfolio.css">
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+
+    <style>
+        /* ЛР №12: локальне оформлення доступної порівняльної таблиці. */
+        :is(#lab12-accessibility, #lab13-validation) .lab12-audit-scroll {
+            max-width: 100%;
+            overflow-x: auto;
+            margin: 1rem 0 1.5rem;
+            border: 1px solid #526b7e;
+            border-radius: 8px;
+        }
+        :is(#lab12-accessibility, #lab13-validation) .lab12-audit-scroll:focus-visible {
+            outline: 3px solid #087e8b;
+            outline-offset: 3px;
+        }
+        :is(#lab12-accessibility, #lab13-validation) .lab12-audit-table {
+            width: 100%;
+            min-width: 44rem;
+            border-collapse: collapse;
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #243746;
+            background: #fff;
+        }
+        :is(#lab12-accessibility, #lab13-validation) .lab12-audit-table caption {
+            padding: .8rem;
+            text-align: left;
+            font-weight: 700;
+            color: #102a43;
+            background: #e7f3f3;
+        }
+        :is(#lab12-accessibility, #lab13-validation) .lab12-audit-table th,
+        :is(#lab12-accessibility, #lab13-validation) .lab12-audit-table td {
+            padding: .75rem;
+            border: 1px solid #718595;
+            text-align: left;
+            vertical-align: top;
+            overflow-wrap: break-word;
+        }
+        :is(#lab12-accessibility, #lab13-validation) .lab12-audit-table thead th {
+            color: #fff;
+            background: #102a43;
+        }
+        :is(#lab12-accessibility, #lab13-validation) .lab12-audit-table tbody th {
+            color: #102a43;
+            background: #e7f3f3;
+            font-weight: 700;
+        }
+        :is(#lab12-accessibility, #lab13-validation) .lab12-audit-table tbody td {
+            color: #243746;
+            background: #fff;
+        }
+        :is(#lab12-accessibility, #lab13-validation) .lab12-audit-table tbody tr:nth-child(even) td {
+            background: #f1f6f8;
+        }
+        #lab13-validation, #lab14-portfolio { scroll-margin-top: 7rem; }
+        #lab13-validation .lab13-illustration img {
+            display: block; width: 100%; max-width: 800px; height: auto; margin: 0 auto;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- =====================================
+         ШАПКА САЙТУ
+         ===================================== -->
+
+    <header>
+
+        <h1>Спортивне та цифрове портфоліо</h1>
+
+        <p>Мої захоплення, навчання та розвиток</p>
+
+    </header>
+
+
+    <!-- =====================================
+         НАВІГАЦІЯ
+         ===================================== -->
+
+    <nav aria-label="Основна навігація">
+
+        <ul>
+
+            <li>
+                <a href="index.html">Головна</a>
+            </li>
+
+            <li>
+                <a href="about.html">Про мене</a>
+            </li>
+
+            <li>
+                <a href="skills.html">Навички</a>
+            </li>
+
+            <li>
+                <a href="labs.html" aria-current="page">
+                    Лабораторні роботи
+                </a>
+            </li>
+
+            <li>
+                <a href="contacts.html">Контакти</a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+    <!-- =====================================
+         ОСНОВНИЙ КОНТЕНТ
+         ===================================== -->
+
+    <main>
+
+        <h2 class="page-title">
+            Мої лабораторні роботи
+        </h2>
+
+        <p class="page-description">
+
+            У цьому розділі представлені результати
+            виконання лабораторних робіт із веброзробки,
+            HTML, CSS, вебтипографіки, адаптивної верстки
+            та дослідження форматів електронних видань.
+
+        </p>
+
+
+        <!-- ЗМІСТ СТОРІНКИ -->
+
+        <section class="card">
+
+            <h2>Зміст сторінки</h2>
+
+            <ul>
+
+                <li>
+                    <a href="#laboratory">
+                        Перелік лабораторних робіт
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#box-model">
+                        Блокова модель CSS
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#flexbox-grid">
+                        Flexbox та CSS Grid
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#typography">
+                        Вебтипографіка
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#colors">
+                        Колірна система
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#responsive">
+                        Адаптивна та респонсивна верстка
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#responsive-images">
+                        Адаптивні зображення
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#multimedia">
+                        Мультимедіа
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#epub">Дослідження EPUB</a>
+                </li>
+                <li><a href="#epub-portfolio">Створення електронного портфоліо EPUB</a></li>
+                <li><a href="#lab11-layout">Reflowable Layout та Fixed Layout</a></li>
+                <li><a href="#lab12-accessibility">Доступність вебпортфоліо та електронних видань</a></li>
+                <li><a href="#lab13-validation">Валідація, тестування та оптимізація електронного видання</a></li>
+                <li><a href="#lab14-portfolio">Підсумкове електронне портфоліо</a></li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- =====================================
+             ПЕРЕЛІК ЛАБОРАТОРНИХ РОБІТ
+             ===================================== -->
+
+        <section id="laboratory" class="card">
+
+            <h2>Виконані лабораторні роботи</h2>
+
+            <div class="labs-grid">
+
+
+                <!-- ЛАБОРАТОРНА РОБОТА №1 -->
+
+                <article class="lab-card">
+
+                    <span class="card-number">01</span>
+
+                    <h3>Лабораторна робота №1</h3>
+
+                    <p>
+
+                        Організація вебпроєкту та створення
+                        стартової сторінки персонального
+                        вебпортфоліо.
+
+                    </p>
+
+                    <div class="lab-competencies">
+                        <h4>Отримані компетентності</h4>
+                        <ul>
+                            <li>Організація файлової структури вебпроєкту.</li>
+                            <li>Створення HTML-документів.</li>
+                            <li>Робота у Visual Studio Code.</li>
+                            <li>Формування стартової сторінки вебпортфоліо.</li>
+                        </ul>
+                    </div>
+
+                    <figure>
+
+                        <img src="images/lab1.png"
+                             alt="Результат лабораторної роботи №1"
+                             loading="lazy">
+
+                        <figcaption>
+                            Створення вебпортфоліо
+                        </figcaption>
+
+                    </figure>
+
+                    <a href="index.html" class="button">
+                        Переглянути результат
+                    </a>
+
+                </article>
+
+
+                <!-- ЛАБОРАТОРНА РОБОТА №2 -->
+
+                <article class="lab-card">
+
+                    <span class="card-number">02</span>
+
+                    <h3>Лабораторна робота №2</h3>
+
+                    <p>
+
+                        Семантична структура HTML5-документа.
+
+                    </p>
+
+                    <div class="lab-competencies">
+                        <h4>Отримані компетентності</h4>
+                        <ul>
+                            <li>Створення семантичної структури HTML5.</li>
+                            <li>Використання семантичних тегів.</li>
+                            <li>Організація навігації вебсайту.</li>
+                            <li>Структурування інформаційного наповнення.</li>
+                        </ul>
+                    </div>
+
+                    <figure>
+
+                        <img src="images/lab2.png"
+                             alt="Результат лабораторної роботи №2"
+                             loading="lazy">
+
+                        <figcaption>
+                            Семантична структура HTML5
+                        </figcaption>
+
+                    </figure>
+
+                    <a href="about.html" class="button">
+                        Переглянути результат
+                    </a>
+
+                </article>
+
+
+                <!-- ЛАБОРАТОРНА РОБОТА №3 -->
+
+                <article class="lab-card">
+
+                    <span class="card-number">03</span>
+
+                    <h3>Лабораторна робота №3</h3>
+
+                    <p>
+
+                        Текст, списки, посилання, зображення та мультимедіа в HTML.
+
+                    </p>
+
+                    <div class="lab-competencies">
+                        <h4>Отримані компетентності</h4>
+                        <ul>
+                            <li>Форматування тексту засобами HTML.</li>
+                            <li>Створення списків і гіперпосилань.</li>
+                            <li>Інтеграція графічних матеріалів.</li>
+                            <li>Робота з мультимедійним контентом.</li>
+                        </ul>
+                    </div>
+
+                    <figure>
+
+                        <img src="images/lab3.png"
+                             alt="Результат лабораторної роботи №3"
+                             loading="lazy">
+
+                        <figcaption>
+                            Текст, зображення та мультимедіа
+                        </figcaption>
+
+                    </figure>
+
+                    <a href="#multimedia" class="button">
+                        Переглянути результат
+                    </a>
+
+                </article>
+
+
+                <!-- ЛАБОРАТОРНА РОБОТА №4 -->
+
+                <article class="lab-card">
+
+                    <span class="card-number">04</span>
+
+                    <h3>Лабораторна робота №4</h3>
+
+                    <p>
+
+                        Базове оформлення веб-видання.
+
+                    </p>
+
+                    <div class="lab-competencies">
+                        <h4>Отримані компетентності</h4>
+                        <ul>
+                            <li>Оформлення вебсторінок засобами CSS.</li>
+                            <li>Використання CSS-селекторів.</li>
+                            <li>Формування колірної системи.</li>
+                            <li>Створення єдиного стилю вебпортфоліо.</li>
+                        </ul>
+                    </div>
+
+                    <figure>
+
+                        <img src="images/lab4.png"
+                             alt="Результат лабораторної роботи №4"
+                             loading="lazy">
+
+                        <figcaption>
+                            Оформлення вебсторінок CSS
+                        </figcaption>
+
+                    </figure>
+
+                    <a href="#colors" class="button">
+                        Переглянути результат
+                    </a>
+
+                </article>
+
+
+                <!-- ЛАБОРАТОРНА РОБОТА №5 -->
+
+                <article class="lab-card">
+
+                    <span class="card-number">05</span>
+
+                    <h3>Лабораторна робота №5</h3>
+
+                    <p>
+
+                        Блокова модель CSS: позиціонування та компонування сторінки.
+
+                    </p>
+
+                    <div class="lab-competencies">
+                        <h4>Отримані компетентності</h4>
+                        <ul>
+                            <li>Робота з блоковою моделлю CSS.</li>
+                            <li>Налаштування внутрішніх і зовнішніх відступів.</li>
+                            <li>Позиціонування елементів вебсторінки.</li>
+                            <li>Компонування інформаційних блоків.</li>
+                        </ul>
+                    </div>
+
+                    <figure>
+
+                        <img src="images/lab5.png"
+                             alt="Результат лабораторної роботи №5"
+                             loading="lazy">
+
+                        <figcaption>
+                            Блокова модель CSS
+                        </figcaption>
+
+                    </figure>
+
+                    <a href="#box-model" class="button">
+                        Переглянути результат
+                    </a>
+
+                </article>
+
+
+                <!-- ЛАБОРАТОРНА РОБОТА №6 -->
+
+                <article class="lab-card">
+
+                    <span class="card-number">06</span>
+
+                    <h3>Лабораторна робота №6</h3>
+
+                    <p>
+
+                        Сучасне компонування: Flexbox та CSS Grid.
+
+                    </p>
+
+                    <div class="lab-competencies">
+                        <h4>Отримані компетентності</h4>
+                        <ul>
+                            <li>Використання технології Flexbox.</li>
+                            <li>Створення сіток засобами CSS Grid.</li>
+                            <li>Вирівнювання елементів інтерфейсу.</li>
+                            <li>Розроблення гнучких макетів вебсторінок.</li>
+                        </ul>
+                    </div>
+
+                    <figure>
+
+                        <img src="images/lab6.png"
+                             alt="Результат лабораторної роботи №6"
+                             loading="lazy">
+
+                        <figcaption>
+                            Flexbox та CSS Grid
+                        </figcaption>
+
+                    </figure>
+
+                    <a href="#flexbox-grid" class="button">
+                        Переглянути результат
+                    </a>
+
+                </article>
+
+
+                <!-- ЛАБОРАТОРНА РОБОТА №7 -->
+
+                <article class="lab-card">
+
+                    <span class="card-number">07</span>
+
+                    <h3>Лабораторна робота №7</h3>
+
+                    <p>
+
+                        Вебтипографіка, колір і візуальна ієрархія.
+
+                    </p>
+
+                    <div class="lab-competencies">
+                        <h4>Отримані компетентності</h4>
+                        <ul>
+                            <li>Застосування принципів вебтипографіки.</li>
+                            <li>Підбір шрифтів і колірних поєднань.</li>
+                            <li>Формування візуальної ієрархії.</li>
+                            <li>Покращення читабельності контенту.</li>
+                        </ul>
+                    </div>
+
+                    <figure>
+
+                        <img src="images/lab7.png"
+                             alt="Результат лабораторної роботи №7"
+                             loading="lazy">
+
+                        <figcaption>
+                            Вебтипографіка та кольори
+                        </figcaption>
+
+                    </figure>
+
+                    <a href="#typography" class="button">
+                        Переглянути результат
+                    </a>
+
+                </article>
+
+
+                <!-- ЛАБОРАТОРНА РОБОТА №8 -->
+
+                <article class="lab-card">
+
+                    <span class="card-number">08</span>
+
+                    <h3>Лабораторна робота №8</h3>
+
+                    <p>
+
+                        Адаптивна та респонсивна верстка веб-видання.
+
+                    </p>
+
+                    <div class="lab-competencies">
+                        <h4>Отримані компетентності</h4>
+                        <ul>
+                            <li>Створення адаптивної верстки.</li>
+                            <li>Використання медіазапитів CSS.</li>
+                            <li>Застосування принципу Mobile First.</li>
+                            <li>Адаптація зображень і мультимедіа.</li>
+                        </ul>
+                    </div>
+
+                    <figure>
+
+                        <img src="images/lab8.png"
+                             alt="Результат лабораторної роботи №8"
+                             loading="lazy">
+
+                        <figcaption>
+                            Адаптивна верстка вебпортфоліо
+                        </figcaption>
+
+                    </figure>
+
+                    <a href="#responsive" class="button">
+                        Переглянути результат
+                    </a>
+
+                </article>
+
+                <!-- ЛАБОРАТОРНА РОБОТА №9 -->
+
+                <article class="lab-card">
+
+                    <span class="card-number">09</span>
+
+                    <h3>Лабораторна робота №9</h3>
+
+                    <p>
+
+                        Дослідження форматів електронних видань та структури EPUB
+
+                    </p>
+
+                    <div class="lab-competencies">
+                        <h4>Отримані компетентності</h4>
+                        <ul>
+                            <li>Аналіз форматів електронних видань.</li>
+                            <li>Порівняння форматів PDF, HTML та EPUB.</li>
+                            <li>Дослідження внутрішньої структури EPUB.</li>
+                            <li>Аналіз метаданих електронних видань.</li>
+                        </ul>
+                    </div>
+
+                    <figure>
+
+                        <img src="images/lab9.png"
+                             alt="Результат лабораторної роботи №9"
+                             loading="lazy">
+
+                        <figcaption>
+                            Структура EPUB
+                        </figcaption>
+
+                    </figure>
+
+                    <a href="#epub" class="button">
+                        Переглянути результат
+                    </a>
+
+                </article>
+                <!-- ЛАБОРАТОРНА РОБОТА №10 -->
+                <article class="lab-card">
+                    <span class="card-number">10</span>
+                    <h3>Лабораторна робота №10</h3>
+                    <p>Створення фрагмента електронного видання у форматі EPUB</p>
+                    <div class="lab-competencies">
+                        <h4>Отримані компетентності</h4>
+                        <ul>
+                            <li>Створення електронних видань EPUB.</li>
+                            <li>Розроблення графічної обкладинки.</li>
+                            <li>Робота з XHTML, CSS та OPF.</li>
+                            <li>Формування навігації електронної книги.</li>
+                        </ul>
+                    </div>
+
+                    <figure><img src="epub-portfolio/EPUB/images/cover.jpg" alt="Обкладинка електронного портфоліо" loading="lazy"><figcaption>Електронне портфоліо EPUB 3.0</figcaption></figure>
+                    <a href="#epub-portfolio" class="button">Переглянути результат</a>
+                </article>
+
+                <!-- ЛАБОРАТОРНА РОБОТА №11 -->
+                <article class="lab-card">
+                    <span class="card-number">11</span>
+                    <h3>Лабораторна робота №11</h3>
+                    <p>Дослідження моделей компонування електронних видань Reflowable Layout та Fixed Layout.</p>
+                    <div class="lab-competencies">
+                        <h4>Отримані компетентності</h4>
+                        <ul>
+                            <li>Робота з моделлю Reflowable Layout.</li>
+                            <li>Створення демонстраційного макета Fixed Layout.</li>
+                            <li>Аналіз моделей компонування видань.</li>
+                            <li>Тестування електронних книг у Calibre.</li>
+                        </ul>
+                    </div>
+
+                    <figure>
+                        <img src="images/lab11.png"
+                             alt="Порівняння адаптивного EPUB у Calibre та фіксованого макета у Chrome"
+                             loading="lazy">
+                        <figcaption>Порівняння моделей компонування електронних видань</figcaption>
+                    </figure>
+                    <a href="#lab11-layout" class="button">Переглянути результат</a>
+                </article>
+
+                <!-- ЛАБОРАТОРНА РОБОТА №12 -->
+                <article class="lab-card">
+                    <span class="card-number">12</span>
+                    <h3>Лабораторна робота №12</h3>
+                    <p>Дослідження доступності вебпортфоліо та електронних видань.</p>
+                    <div class="lab-competencies">
+                        <h4>Отримані компетентності</h4>
+                        <ul>
+                            <li>Застосування принципів вебдоступності.</li>
+                            <li>Перевірка контрастності та читабельності.</li>
+                            <li>Забезпечення клавіатурної навігації.</li>
+                            <li>Налаштування доступності електронних видань.</li>
+                        </ul>
+                    </div>
+
+                    <figure>
+                        <img src="images/lab12.png"
+                             alt="Результат перевірки доступності вебпортфоліо у лабораторній роботі №12"
+                             loading="eager">
+                        <figcaption>Перевірка доступності електронних видань</figcaption>
+                    </figure>
+                    <a href="labs.html#lab12-accessibility" class="button">Переглянути результат</a>
+                </article>
+
+                <!-- ЛАБОРАТОРНА РОБОТА №13 -->
+                <article class="lab-card">
+                    <span class="card-number">13</span>
+                    <h3>Лабораторна робота №13</h3>
+                    <p>Валідація, тестування та оптимізація електронного видання. Технічний контроль HTML, CSS та EPUB, перевірка в системах читання й аудит Lighthouse.</p>
+                    <div class="lab-competencies">
+                        <h4>Отримані компетентності</h4>
+                        <ul>
+                            <li>Валідація HTML, CSS та EPUB.</li>
+                            <li>Робота з EPUBCheck та W3C Validator.</li>
+                            <li>Оптимізація ресурсів електронного видання.</li>
+                            <li>Проведення аудиту Google Lighthouse.</li>
+                        </ul>
+                    </div>
+
+                    <figure>
+                        <img src="images/lab13.png"
+                             alt="Фінальні результати Lighthouse: 100 балів у кожній із чотирьох категорій"
+                             loading="lazy">
+                        <figcaption>Фінальний аудит головної сторінки</figcaption>
+                    </figure>
+                    <a href="#lab13-validation" class="button">Переглянути результат</a>
+                </article>
+
+                <!-- ЛАБОРАТОРНА РОБОТА №14 -->
+                <article class="lab-card">
+                    <span class="card-number">14</span>
+                    <h3>Лабораторна робота №14</h3>
+                    <p>Формування підсумкового персонального електронного портфоліо: електронне резюме, навчальні проєкти, електронне видання EPUB та фінальний контроль якості.</p>
+                    <div class="lab-competencies">
+                        <h4>Отримані компетентності</h4>
+                        <ul>
+                            <li>Створення та оформлення електронного резюме.</li>
+                            <li>Систематизація навчальних робіт і професійних навичок.</li>
+                            <li>Представлення проєктів з описом власного внеску.</li>
+                            <li>Фінальне тестування та підготовка вебпортфоліо до публікації.</li>
+                        </ul>
+                    </div>
+                    <figure>
+                        <img src="epub-portfolio/EPUB/images/cover.jpg"
+                             alt="Обкладинка підсумкового електронного видання «Спортивне та цифрове портфоліо»"
+                             loading="lazy">
+                        <figcaption>Електронне видання у складі підсумкового портфоліо</figcaption>
+                    </figure>
+                    <a href="#lab14-portfolio" class="button">Переглянути результат</a>
+                </article>
+
+
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             ЛАБОРАТОРНА РОБОТА №5
+             БЛОКОВА МОДЕЛЬ
+             ===================================== -->
+
+        <section id="box-model" class="card">
+
+            <h2>Блокова модель CSS</h2>
+
+            <p>
+
+                Блокова модель визначає структуру
+                HTML-елемента та складається з вмісту,
+                внутрішніх відступів, рамки
+                та зовнішніх відступів.
+
+            </p>
+
+            <div class="box-model">
+
+                <div class="box-content">
+
+                    <h3>Content — вміст</h3>
+
+                    <p>Padding — внутрішній відступ</p>
+
+                    <p>Border — рамка</p>
+
+                    <p>Margin — зовнішній відступ</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ЗВИЧАЙНИЙ ПОТІК -->
+
+        <section class="card">
+
+            <h2>Звичайний потік документа</h2>
+
+            <p>
+
+                Блокові елементи розташовуються
+                послідовно один під одним.
+
+            </p>
+
+            <div class="normal-flow">
+
+                <div class="flow-item">
+                    Перший блок
+                </div>
+
+                <div class="flow-item">
+                    Другий блок
+                </div>
+
+                <div class="flow-item">
+                    Третій блок
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ПОЗИЦІОНУВАННЯ -->
+
+        <section class="card">
+
+            <h2>Позиціонування елементів</h2>
+
+            <p>
+
+                Демонстрація відносного
+                та абсолютного позиціонування.
+
+            </p>
+
+            <div class="absolute-demo">
+
+                <p>
+                    Батьківський контейнер:
+                    position: relative.
+                </p>
+
+                <div class="absolute-box">
+
+                    position: absolute
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- DISPLAY -->
+
+        <section class="card">
+
+            <h2>Властивість display</h2>
+
+            <div class="display-block">
+                display: block
+            </div>
+
+            <span class="display-inline">
+                display: inline
+            </span>
+
+            <span class="display-inline">
+                Рядковий елемент
+            </span>
+
+            <div>
+
+                <span class="display-inline-block">
+                    inline-block 1
+                </span>
+
+                <span class="display-inline-block">
+                    inline-block 2
+                </span>
+
+            </div>
+
+            <div class="display-none">
+                Прихований елемент
+            </div>
+
+        </section>
+
+
+        <!-- OVERFLOW -->
+
+        <section class="card">
+
+            <h2>Властивість overflow</h2>
+
+            <div class="overflow-demo"
+                 tabindex="0"
+                 role="region" aria-label="Демонстрація прокручування">
+
+                <p>
+
+                    Властивість overflow визначає
+                    поведінку вмісту, який виходить
+                    за межі контейнера.
+
+                </p>
+
+                <p>
+
+                    Значення auto забезпечує появу
+                    смуги прокручування, якщо вміст
+                    перевищує розміри контейнера.
+
+                </p>
+
+                <p>
+
+                    Цей блок демонструє можливість
+                    прокручування інформації всередині
+                    обмеженого контейнера.
+
+                </p>
+
+                <p>
+
+                    Прокручування відбувається
+                    без зміни розмірів усієї сторінки.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             ЛАБОРАТОРНА РОБОТА №6
+             FLEXBOX ТА CSS GRID
+             ===================================== -->
+
+        <section id="flexbox-grid" class="card">
+
+            <h2>Технологія Flexbox</h2>
+
+            <p>
+
+                Flexbox використовується для гнучкого
+                розташування елементів уздовж
+                горизонтальної або вертикальної осі.
+
+            </p>
+
+            <div class="comparison-flex">
+
+                <div>Flexbox — елемент 1</div>
+
+                <div>Flexbox — елемент 2</div>
+
+                <div>Flexbox — елемент 3</div>
+
+            </div>
+
+            <p class="comparison-description">
+
+                Елементи змінюють розташування
+                залежно від ширини екрана.
+
+            </p>
+
+        </section>
+
+
+        <!-- CSS GRID -->
+
+        <section class="card">
+
+            <h2>Технологія CSS Grid</h2>
+
+            <p>
+
+                CSS Grid дозволяє створювати
+                двовимірні макети з рядками
+                та колонками.
+
+            </p>
+
+            <div class="comparison-grid">
+
+                <div>Grid — елемент 1</div>
+
+                <div>Grid — елемент 2</div>
+
+                <div>Grid — елемент 3</div>
+
+                <div>Grid — елемент 4</div>
+
+                <div>Grid — елемент 5</div>
+
+                <div>Grid — елемент 6</div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             ЛАБОРАТОРНА РОБОТА №7
+             ВЕБТИПОГРАФІКА
+             ===================================== -->
+
+        <section id="typography" class="card">
+
+            <h2>Вебтипографіка</h2>
+
+            <p>
+
+                Для оформлення вебпортфоліо
+                використано шрифти Georgia
+                та Segoe UI.
+
+                Заголовки та основний текст
+                утворюють єдину типографічну систему.
+
+            </p>
+
+            <div class="typography-demo">
+
+                <div class="type-sample">
+
+                    <span class="type-label">
+                        Заголовок першого рівня — H1
+                    </span>
+
+                    <div class="sample-h1">
+                        Спортивне та цифрове портфоліо
+                    </div>
+
+                </div>
+
+                <div class="type-sample">
+
+                    <span class="type-label">
+                        Заголовок другого рівня — H2
+                    </span>
+
+                    <div class="sample-h2">
+                        Лабораторні роботи
+                    </div>
+
+                </div>
+
+                <div class="type-sample">
+
+                    <span class="type-label">
+                        Заголовок третього рівня — H3
+                    </span>
+
+                    <div class="sample-h3">
+                        Адаптивна верстка
+                    </div>
+
+                </div>
+
+                <div class="type-sample">
+
+                    <span class="type-label">
+                        Заголовок четвертого рівня — H4
+                    </span>
+
+                    <div class="sample-h4">
+                        Контрольні точки
+                    </div>
+
+                </div>
+
+                <div class="type-sample">
+
+                    <span class="type-label">
+                        Основний текст — 1rem
+                    </span>
+
+                    <p>
+
+                        Основний текст повинен бути
+                        читабельним та мати достатній
+                        міжрядковий інтервал.
+
+                    </p>
+
+                </div>
+
+                <div class="type-sample">
+
+                    <span class="type-label">
+                        Допоміжний текст — 0.875rem
+                    </span>
+
+                    <p class="small-text">
+
+                        Приклад допоміжного тексту
+                        та підписів до зображень.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- КОЛІРНА СИСТЕМА -->
+
+        <section id="colors" class="card">
+
+            <h2>Колірна система вебпортфоліо</h2>
+
+            <p>
+
+                Для забезпечення єдиного стилю
+                використано CSS-змінні,
+                які визначають основні та допоміжні
+                кольори оформлення.
+
+            </p>
+
+            <div class="color-palette">
+
+                <div class="color-card">
+
+                    <div class="color-sample color-primary">
+                    </div>
+
+                    <div class="color-info">
+
+                        <strong>Основний</strong>
+
+                        #102A43
+
+                    </div>
+
+                </div>
+
+                <div class="color-card">
+
+                    <div class="color-sample color-accent">
+                    </div>
+
+                    <div class="color-info">
+
+                        <strong>Акцентний</strong>
+
+                        #087585
+
+                    </div>
+
+                </div>
+
+                <div class="color-card">
+
+                    <div class="color-sample color-background">
+                    </div>
+
+                    <div class="color-info">
+
+                        <strong>Фоновий</strong>
+
+                        #F0F5F9
+
+                    </div>
+
+                </div>
+
+                <div class="color-card">
+
+                    <div class="color-sample color-surface">
+                    </div>
+
+                    <div class="color-info">
+
+                        <strong>Поверхня</strong>
+
+                        #FFFFFF
+
+                    </div>
+
+                </div>
+
+                <div class="color-card">
+
+                    <div class="color-sample color-text">
+                    </div>
+
+                    <div class="color-info">
+
+                        <strong>Основний текст</strong>
+
+                        #243746
+
+                    </div>
+
+                </div>
+
+                <div class="color-card">
+
+                    <div class="color-sample color-muted">
+                    </div>
+
+                    <div class="color-info">
+
+                        <strong>Допоміжний текст</strong>
+
+                        #526575
+
+                    </div>
+
+                </div>
+
+                <div class="color-card">
+
+                    <div class="color-sample color-visited">
+                    </div>
+
+                    <div class="color-info">
+
+                        <strong>Відвідані посилання</strong>
+
+                        #67418A
+
+                    </div>
+
+                </div>
+
+                <div class="color-card">
+
+                    <div class="color-sample color-border">
+                    </div>
+
+                    <div class="color-info">
+
+                        <strong>Рамки</strong>
+
+                        #C9DCE3
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- КОНТРАСТНІСТЬ -->
+
+        <section class="card">
+
+            <h2>Контрастність кольорів</h2>
+
+            <p>
+
+                Достатній контраст між текстом
+                та фоном забезпечує читабельність
+                і доступність вебвидання.
+
+            </p>
+
+            <div class="table-wrapper"
+                 tabindex="0"
+                 role="region" aria-label="Таблиця контрастності">
+
+                <table class="contrast-table">
+
+                    <caption>
+                        Колірні поєднання вебпортфоліо
+                    </caption>
+
+                    <thead>
+
+                        <tr>
+
+                            <th scope="col">Елемент</th>
+
+                            <th scope="col">Колір тексту</th>
+
+                            <th scope="col">Колір фону</th>
+
+                            <th scope="col">Призначення</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>Основний текст</td>
+
+                            <td>#243746</td>
+
+                            <td>#FFFFFF</td>
+
+                            <td>Основний контент</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Заголовки</td>
+
+                            <td>#102A43</td>
+
+                            <td>#FFFFFF</td>
+
+                            <td>Шрифтова ієрархія</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Кнопки</td>
+
+                            <td>#FFFFFF</td>
+
+                            <td>#087585</td>
+
+                            <td>Інтерактивні елементи</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Допоміжний текст</td>
+
+                            <td>#526575</td>
+
+                            <td>#FFFFFF</td>
+
+                            <td>Підписи та пояснення</td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- СТАНИ ГІПЕРПОСИЛАНЬ -->
+
+        <section class="card">
+
+            <h2>Стани гіперпосилань</h2>
+
+            <p>
+
+                Для гіперпосилань передбачено
+                різні стани відображення.
+
+            </p>
+
+            <div class="link-demo">
+
+                <span class="link-example link-normal">
+                    Звичайне посилання
+                </span>
+
+                <span class="link-example link-visited">
+                    Відвідане посилання
+                </span>
+
+                <span class="link-example link-hover">
+                    Наведення курсора
+                </span>
+
+                <span class="link-example link-focus">
+                    Фокус клавіатури
+                </span>
+
+            </div>
+
+            <p>
+
+                Перевірити інтерактивні стани можна
+                за допомогою посилання:
+
+                <a href="index.html">
+                    Головна сторінка
+                </a>.
+
+            </p>
+
+        </section>
+
+
+        <!-- =====================================
+             ЛАБОРАТОРНА РОБОТА №8
+             АДАПТИВНА ВЕРСТКА
+             ===================================== -->
+
+        <section id="responsive" class="card">
+
+            <h2>
+
+                Лабораторна робота №8.
+                Адаптивна та респонсивна верстка
+
+            </h2>
+
+            <p>
+
+                Адаптивна та респонсивна верстка
+                забезпечує коректне відображення
+                вебпортфоліо на смартфонах, планшетах,
+                ноутбуках та персональних комп'ютерах.
+
+            </p>
+
+            <h3>Принцип Mobile First</h3>
+
+            <p>
+
+                Спочатку створюється базова мобільна
+                версія вебсторінки, після чого
+                за допомогою медіазапитів додаються
+                стилі для пристроїв із більшими екранами.
+
+            </p>
+
+            <div class="screen-info">
+
+                <h4>Поточний режим відображення</h4>
+
+                <p class="device-label"></p>
+
+                <p>
+
+                    Змініть ширину вікна браузера,
+                    щоб перевірити автоматичну зміну
+                    режиму відображення вебсторінки.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- КОНТРОЛЬНІ ТОЧКИ -->
+
+        <section class="card">
+
+            <h2>Контрольні точки Breakpoints</h2>
+
+            <p>
+
+                Для адаптації вебпортфоліо використано
+                основні контрольні точки 48rem та 64rem.
+
+            </p>
+
+            <div class="responsive-grid">
+
+                <article class="responsive-card">
+
+                    <h3>Смартфон</h3>
+
+                    <p><strong>До 767 px</strong></p>
+
+                    <p>Одна колонка</p>
+
+                    <p>Вертикальна навігація</p>
+
+                    <p>Компактні відступи</p>
+
+                </article>
+
+                <article class="responsive-card">
+
+                    <h3>Планшет</h3>
+
+                    <p><strong>768–1023 px</strong></p>
+
+                    <p>Дві колонки</p>
+
+                    <p>Горизонтальна навігація</p>
+
+                    <p>Збільшені відступи</p>
+
+                </article>
+
+                <article class="responsive-card">
+
+                    <h3>Комп'ютер</h3>
+
+                    <p><strong>Від 1024 px</strong></p>
+
+                    <p>Три колонки</p>
+
+                    <p>Горизонтальна навігація</p>
+
+                    <p>Розширений макет</p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- АДАПТИВНА СІТКА -->
+
+        <section class="card">
+
+            <h2>Адаптивна сітка CSS Grid</h2>
+
+            <p>
+
+                Кількість колонок автоматично
+                змінюється залежно від ширини
+                області перегляду браузера.
+
+            </p>
+
+            <div class="responsive-grid">
+
+                <article class="responsive-card">
+
+                    <h3>Картка №1</h3>
+
+                    <p>Адаптивний елемент CSS Grid</p>
+
+                </article>
+
+                <article class="responsive-card">
+
+                    <h3>Картка №2</h3>
+
+                    <p>Адаптивний елемент CSS Grid</p>
+
+                </article>
+
+                <article class="responsive-card">
+
+                    <h3>Картка №3</h3>
+
+                    <p>Адаптивний елемент CSS Grid</p>
+
+                </article>
+
+                <article class="responsive-card">
+
+                    <h3>Картка №4</h3>
+
+                    <p>Адаптивний елемент CSS Grid</p>
+
+                </article>
+
+                <article class="responsive-card">
+
+                    <h3>Картка №5</h3>
+
+                    <p>Адаптивний елемент CSS Grid</p>
+
+                </article>
+
+                <article class="responsive-card">
+
+                    <h3>Картка №6</h3>
+
+                    <p>Адаптивний елемент CSS Grid</p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- АДАПТИВНИЙ FLEXBOX -->
+
+        <section class="card">
+
+            <h2>Адаптивне компонування Flexbox</h2>
+
+            <p>
+
+                На мобільних пристроях елементи
+                розташовуються вертикально,
+                а на планшетах і комп'ютерах —
+                горизонтально.
+
+            </p>
+
+            <div class="responsive-flex">
+
+                <div>Flexbox — елемент №1</div>
+
+                <div>Flexbox — елемент №2</div>
+
+                <div>Flexbox — елемент №3</div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             АДАПТИВНІ ЗОБРАЖЕННЯ
+             ВИПРАВЛЕНИЙ РОЗДІЛ
+             ===================================== -->
+
+        <section id="responsive-images" class="card">
+
+            <h2>Адаптивні зображення</h2>
+
+            <p>
+
+                Для автоматичного масштабування
+                зображень використано CSS-властивості
+                max-width: 100% та height: auto.
+
+            </p>
+
+            <figure class="responsive-figure">
+
+                <img src="images/responsive.png"
+                     alt="Демонстрація адаптивного зображення вебпортфоліо"
+                     class="responsive-image">
+
+                <figcaption>
+
+                    Зображення автоматично змінює
+                    розмір відповідно до ширини
+                    батьківського контейнера.
+
+                </figcaption>
+
+            </figure>
+
+        </section>
+
+
+        <!-- АДАПТИВНА ТИПОГРАФІКА -->
+
+        <section class="card">
+
+            <h2>Адаптивна типографіка</h2>
+
+            <p>
+
+                Для автоматичної зміни розмірів
+                заголовків застосовано функцію clamp()
+                та відносні одиниці rem і vw.
+
+            </p>
+
+            <div class="typography-demo">
+
+                <div class="type-sample">
+
+                    <div class="sample-h1">
+
+                        Адаптивний заголовок H1
+
+                    </div>
+
+                </div>
+
+                <div class="type-sample">
+
+                    <div class="sample-h2">
+
+                        Адаптивний заголовок H2
+
+                    </div>
+
+                </div>
+
+                <div class="type-sample">
+
+                    <div class="sample-h3">
+
+                        Адаптивний заголовок H3
+
+                    </div>
+
+                </div>
+
+                <div class="type-sample">
+
+                    <p>
+
+                        Основний текст залишається
+                        читабельним на пристроях
+                        із різними розмірами екранів.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ПЕРЕВІРКА АДАПТИВНОСТІ -->
+
+        <section class="card">
+
+            <h2>Перевірка адаптивності вебпортфоліо</h2>
+
+            <p>
+
+                Для перевірки адаптивної верстки
+                використовуються п'ять розмірів
+                області перегляду браузера.
+
+            </p>
+
+            <div class="table-wrapper"
+                 tabindex="0"
+                 role="region" aria-label="Таблиця адаптивності">
+
+                <table class="responsive-table">
+
+                    <caption>
+
+                        Очікувана поведінка макета
+
+                    </caption>
+
+                    <thead>
+
+                        <tr>
+
+                            <th scope="col">Ширина</th>
+
+                            <th scope="col">Пристрій</th>
+
+                            <th scope="col">Колонки</th>
+
+                            <th scope="col">Навігація</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>320 px</td>
+
+                            <td>Смартфон</td>
+
+                            <td>1</td>
+
+                            <td>Вертикальна</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>375 px</td>
+
+                            <td>Смартфон</td>
+
+                            <td>1</td>
+
+                            <td>Вертикальна</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>768 px</td>
+
+                            <td>Планшет</td>
+
+                            <td>2</td>
+
+                            <td>Горизонтальна</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>1024 px</td>
+
+                            <td>Ноутбук</td>
+
+                            <td>3</td>
+
+                            <td>Горизонтальна</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>1440 px</td>
+
+                            <td>Комп'ютер</td>
+
+                            <td>3</td>
+
+                            <td>Горизонтальна</td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="small-text">
+
+                Контрольні точки визначено відповідно
+                до медіазапитів min-width: 48rem
+                та min-width: 64rem за стандартного
+                розміру шрифту 16 px.
+
+            </p>
+
+        </section>
+
+
+        <!-- ДОСТУПНІСТЬ -->
+
+        <section class="card">
+
+            <h2>Доступність та зменшення анімації</h2>
+
+            <p>
+
+                Для покращення доступності
+                вебпортфоліо використано медіазапит
+                prefers-reduced-motion.
+
+            </p>
+
+            <p>
+
+                Якщо користувач активує системне
+                налаштування зменшення руху,
+                анімації та плавні переходи
+                автоматично вимикаються.
+
+            </p>
+
+            <a href="#responsive" class="button">
+
+                Перевірити плавний перехід
+
+            </a>
+
+        </section>
+
+
+        <!-- =====================================
+             МУЛЬТИМЕДІА
+             ===================================== -->
+
+        <section id="multimedia" class="card">
+
+            <h2>Мультимедіа</h2>
+
+            <p>
+
+                Приклад використання HTML5
+                для додавання відеоматеріалів
+                до персонального вебпортфоліо.
+
+                Відео автоматично масштабується
+                відповідно до ширини екрана.
+
+            </p>
+
+            <figure>
+                <video id="sport-video"
+                       controls
+                       preload="metadata"
+                       aria-label="Відеоролик спортивної тематики — Формула-1"
+                       style="display: block; width: 100%; max-width: 800px; height: auto; margin: 0 auto;">
+                    <source src="media/sport.mp4" type="video/mp4">
+                    Ваш браузер не підтримує відтворення відео.
+                    <a href="media/sport.mp4">Завантажити відеофайл</a>.
+                </video>
+                <figcaption>Відеоматеріал спортивної тематики — Формула-1.</figcaption>
+            </figure>
+
+            <details class="video-description" id="sport-description"
+                     style="margin: 1rem auto; max-width: 800px; padding: 1rem; border: 1px solid #087e8b; border-radius: 8px; background: #e7f3f3; color: #243746;">
+                <summary style="cursor: pointer; font-weight: 700; color: #102a43;">
+                    Текстовий опис відеоматеріалу
+                </summary>
+                <p style="margin-top: 0.75rem;">
+                    Відеоролик присвячений автомобільним перегонам Формули-1.
+                    У ньому представлено спортивну тематику персонального
+                    вебпортфоліо. Відеоматеріал супроводжується коментарем
+                    українською мовою.
+                </p>
+                <p class="small-text">
+                    Субтитри та повний текст мовлення коментатора не додано.
+                    Цей опис передає загальну тематику відео.
+                </p>
+            </details>
+
+        </section>
+
+
+        <!-- =====================================
+             РЕЗУЛЬТАТ ЛАБОРАТОРНОЇ РОБОТИ №8
+             ===================================== -->
+
+        <section class="card">
+
+            <h2>Результат лабораторної роботи №8</h2>
+
+            <p>
+
+                У вебпортфоліо реалізовано адаптивну
+                та респонсивну верстку за принципом
+                Mobile First.
+
+            </p>
+
+            <p>
+
+                Для створення гнучкого макета
+                використано Flexbox, CSS Grid,
+                медіазапити, адаптивні зображення,
+                відносні одиниці вимірювання
+                та функцію clamp().
+
+            </p>
+
+            <p>
+
+                Передбачено підтримку різних
+                розмірів екранів та налаштувань
+                користувачів щодо зменшення
+                анімаційних ефектів.
+
+            </p>
+
+            <a href="#laboratory" class="button">
+
+                До переліку лабораторних робіт
+
+            </a>
+
+            <a href="index.html" class="button">
+
+                На головну сторінку
+
+            </a>
+
+        </section>
+
+
+        <!-- =====================================
+             ЛАБОРАТОРНА РОБОТА №9
+             ДОСЛІДЖЕННЯ EPUB
+             ===================================== -->
+
+        <section id="epub" class="card epub-section">
+            <h2>Лабораторна робота №9. Дослідження EPUB</h2>
+            <p class="epub-subtitle">Дослідження форматів електронних видань та структури EPUB</p>
+            <p><strong>Мета роботи:</strong> дослідити відмінності PDF, HTML та EPUB і на практиці проаналізувати внутрішню структуру EPUB-публікації.</p>
+
+            <h3>Досліджуване електронне видання</h3>
+            <div class="epub-publication">
+                <div>
+                    <h4 lang="en">Alice's Adventures in Wonderland</h4>
+                    <p>«Аліса в Країні Див» — Льюїс Керрол (Lewis Carroll).</p>
+                    <p>Джерело: <a href="https://www.gutenberg.org/ebooks/11" target="_blank" rel="noopener noreferrer">Project Gutenberg, електронна книга №11</a>.</p>
+                    <p>HTML та EPUB завантажено з одного джерела; PDF створено з HTML-версії засобами Google Chrome (50 сторінок, A4).</p>
+                </div>
+                <div class="epub-version"><span>Версія пакета</span><strong>EPUB 3.0</strong></div>
+            </div>
+            <div class="epub-formats" role="group" aria-label="Файли електронного видання">
+                <a href="publications/alice.pdf" class="button" target="_blank" rel="noopener">Переглянути PDF</a>
+                <a href="publications/alice.html" class="button" target="_blank" rel="noopener">Переглянути HTML</a>
+                <a href="publications/alice.epub" class="button" download>Завантажити EPUB</a>
+            </div>
+            <p class="small-text">Для читання завантаженого EPUB використано Calibre. HTML-версія має додаткову папку ресурсів <code>alice_files</code>.</p>
+
+            <h3>Порівняння форматів PDF, HTML та EPUB</h3>
+            <div class="table-wrapper" tabindex="0" role="region" aria-label="Порівняльна таблиця форматів">
+                <table class="epub-table">
+                    <caption>Порівняльна характеристика електронних видань</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Характеристика</th>
+                            <th scope="col">PDF</th>
+                            <th scope="col">HTML</th>
+                            <th scope="col">EPUB 3.0</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Тип компонування</th>
+                            <td>Фіксовані сторінки</td>
+                            <td>Гнучке у дослідженому виданні</td>
+                            <td>Гнучке (reflowable) у дослідженому виданні</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Адаптивність</th>
+                            <td>Обмежена; масштабування сторінки</td>
+                            <td>Залежить від CSS; текст переноситься</td>
+                            <td>Зміна розміру шрифту та перекомпонування тексту</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Навігація</th>
+                            <td>Перехід за сторінками; можливі закладки</td>
+                            <td>Гіперпосилання та зміст</td>
+                            <td>Навігаційний зміст і порядок читання</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Мультимедіа</th>
+                            <td>Можлива, але залежить від переглядача</td>
+                            <td>Аудіо, відео, анімація</td>
+                            <td>Аудіо та відео за підтримки системи читання</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Типові середовища читання</th>
+                            <td>Adobe Acrobat Pro, браузер</td>
+                            <td>Google Chrome, інші браузери</td>
+                            <td>Calibre, EPUB-читалки</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Внутрішня структура</th>
+                            <td>PDF-документ</td>
+                            <td>HTML та пов’язані ресурси</td>
+                            <td>ZIP-контейнер з XHTML, CSS і службовими файлами</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Розмір дослідженого файлу</th>
+                            <td>757 КБ</td>
+                            <td>187 КБ*</td>
+                            <td>185 КБ</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="small-text">* Розмір HTML без папки alice_files; значення наведено за Провідником Windows. Мультимедіа порівняно як можливість форматів, а не як наявність аудіо чи відео в цій книзі. На малому екрані таблицю можна прокручувати горизонтально.</p>
+            <p>Під час перегляду EPUB у Calibre зі збільшенням шрифту текст перекомпонувався з двох колонок в одну. У PDF розташування елементів на сторінці залишалося фіксованим, а HTML допускав перенесення тексту залежно від ширини вікна.</p>
+
+            <h3>Аналіз ZIP-контейнера EPUB</h3>
+            <p>Створено копію <code>alice.epub</code>, змінено її розширення на <code>.zip</code> та розпаковано до папки <code>publications/epub_structure</code>. Оригінал залишено без змін.</p>
+            <div class="epub-components">
+                <article class="epub-component"><h4>mimetype</h4><p>Містить запис <code>application/epub+zip</code>, який ідентифікує формат контейнера.</p></article>
+                <article class="epub-component"><h4>container.xml</h4><p>У каталозі META-INF визначає шлях до головного документа: <code>OEBPS/content.opf</code>.</p></article>
+                <article class="epub-component"><h4>content.opf</h4><p>Package Document версії 3.0. Містить metadata, manifest та spine.</p></article>
+                <article class="epub-component"><h4>toc.xhtml</h4><p>Navigation Document із посиланнями на 12 розділів і службові частини книги.</p></article>
+            </div>
+
+            <h3>Метадані (metadata)</h3>
+            <dl class="epub-metadata">
+                <div><dt>Назва</dt><dd lang="en">Alice's Adventures in Wonderland</dd></div>
+                <div><dt>Автор</dt><dd>Lewis Carroll</dd></div>
+                <div><dt>Мова</dt><dd>Англійська (en)</dd></div>
+                <div><dt>Ідентифікатор</dt><dd><code>http://www.gutenberg.org/11</code></dd></div>
+                <div><dt>Дата електронного видання</dt><dd>27.06.2008</dd></div>
+                <div><dt>Дата модифікації пакета</dt><dd>16.11.2026</dd></div>
+                <div><dt>Тематика</dt><dd>Фентезі, дитяча література</dd></div>
+                <div><dt>Права (dc:rights)</dt><dd lang="en">Public domain in the USA.</dd></div>
+            </dl>
+
+            <h3>Перелік ресурсів (manifest)</h3>
+            <p>У блоці manifest знайдено 21 ресурс. Атрибути <code>href</code>, <code>id</code>, <code>media-type</code> та <code>properties</code> задають шлях, ідентифікатор, тип і додаткові властивості ресурсу.</p>
+            <div class="epub-stats">
+                <div><strong>21</strong><span>ресурс у manifest</span></div>
+                <div><strong>16</strong><span>XHTML-документів</span></div>
+                <div><strong>3</strong><span>CSS-файли</span></div>
+                <div><strong>15</strong><span>позицій у spine</span></div>
+            </div>
+            <p>Склад ресурсів: 14 XHTML-файлів із текстовими та службовими частинами, навігаційний <code>toc.xhtml</code>, документ обкладинки <code>wrap0000.xhtml</code>, 3 CSS-файли, 1 JPG-зображення та <code>toc.ncx</code> для сумісності зі старішими системами читання.</p>
+            <pre class="epub-code" tabindex="0" role="group" aria-label="Фрагмент manifest"><code>&lt;item href="toc.xhtml" id="ncx"
+      media-type="application/xhtml+xml"
+      properties="nav"/&gt;</code></pre>
+
+            <h3>Послідовність читання (spine)</h3>
+            <p>Блок spine містить 15 посилань <code>itemref</code>. Їхні атрибути <code>idref</code> відповідають ідентифікаторам ресурсів у manifest.</p>
+            <ol class="epub-reading-order">
+                <li><strong>Обкладинка</strong><code>coverpage-wrapper</code></li>
+                <li><strong>Вступна частина</strong><code>pg-header</code></li>
+                <li><strong>12 розділів</strong><code>item4 – item15</code></li>
+                <li><strong>Завершальна частина</strong><code>pg-footer</code></li>
+            </ol>
+
+            <h3>Навігаційний документ та XHTML Content Documents</h3>
+            <p>У <code>toc.xhtml</code> наявний елемент <code>nav</code> з атрибутом <code>epub:type="toc"</code>. Упорядкований список <code>ol</code> містить гіперпосилання на розділи та службові частини видання.</p>
+            <pre class="epub-code" tabindex="0" role="group" aria-label="Фрагмент навігаційного документа"><code>&lt;nav epub:type="toc" role="doc-toc"
+     aria-label="Table of Contents"&gt;</code></pre>
+            <p>Досліджено три XHTML-документи. У них використано елементи html, head, title, link, body, div, h2 та p; оформлення забезпечують 0.css, 1.css і pgepub.css.</p>
+            <div class="epub-chapters">
+                <article class="epub-component">
+                    <h4 lang="en">Chapter I. Down the Rabbit-Hole</h4>
+                    <p><code>8620333367427747180_11-h-1.htm.xhtml</code></p>
+                    <a href="publications/epub_structure/OEBPS/8620333367427747180_11-h-1.htm.xhtml" target="_blank" rel="noopener">Відкрити XHTML</a>
+                </article>
+                <article class="epub-component">
+                    <h4 lang="en">Chapter II. The Pool of Tears</h4>
+                    <p><code>8620333367427747180_11-h-2.htm.xhtml</code></p>
+                    <a href="publications/epub_structure/OEBPS/8620333367427747180_11-h-2.htm.xhtml" target="_blank" rel="noopener">Відкрити XHTML</a>
+                </article>
+                <article class="epub-component">
+                    <h4 lang="en">Chapter III. A Caucus-Race and a Long Tale</h4>
+                    <p><code>8620333367427747180_11-h-3.htm.xhtml</code></p>
+                    <a href="publications/epub_structure/OEBPS/8620333367427747180_11-h-3.htm.xhtml" target="_blank" rel="noopener">Відкрити XHTML</a>
+                </article>
+            </div>
+
+            <h3>Схема фактичної структури EPUB</h3>
+            <p>У цьому виданні всі ресурси книги містяться безпосередньо в каталозі OEBPS. Metadata, manifest та spine є блоками content.opf, а не окремими файлами.</p>
+            <figure class="epub-tree-figure">
+                <pre class="epub-tree" tabindex="0" role="group" aria-label="Дерево файлів EPUB"><code>alice.epub (ZIP-контейнер)
+├── mimetype
+├── META-INF/
+│   └── container.xml
+└── OEBPS/
+    ├── content.opf
+    ├── toc.xhtml
+    ├── toc.ncx
+    ├── wrap0000.xhtml
+    ├── 0.css
+    ├── 1.css
+    ├── pgepub.css
+    ├── 7402354833213361015_cover.jpg
+    ├── 8620333367427747180_11-h-0.htm.xhtml
+    ├── 8620333367427747180_11-h-1.htm.xhtml
+    ├── 8620333367427747180_11-h-2.htm.xhtml
+    ├── 8620333367427747180_11-h-3.htm.xhtml
+    ├── 8620333367427747180_11-h-4.htm.xhtml
+    ├── 8620333367427747180_11-h-5.htm.xhtml
+    ├── 8620333367427747180_11-h-6.htm.xhtml
+    ├── 8620333367427747180_11-h-7.htm.xhtml
+    ├── 8620333367427747180_11-h-8.htm.xhtml
+    ├── 8620333367427747180_11-h-9.htm.xhtml
+    ├── 8620333367427747180_11-h-10.htm.xhtml
+    ├── 8620333367427747180_11-h-11.htm.xhtml
+    ├── 8620333367427747180_11-h-12.htm.xhtml
+    └── 8620333367427747180_11-h-13.htm.xhtml</code></pre>
+                <figcaption>Структура дослідженого електронного видання alice.epub</figcaption>
+            </figure>
+
+            <h3>Виявлені особливості та проблеми</h3>
+            <p>Під час дослідження потрібно було увімкнути відображення розширень файлів у Windows. Довгі рядки XML було зручніше переглядати після увімкнення перенесення рядків у Visual Studio Code. Версію EPUB уточнено за атрибутом version у тегу package, а не за версією XML. У метаданих видання також зазначено, що альтернативні текстові описи можуть бути неповними.</p>
+
+            <h3>Висновок</h3>
+            <p>У ході лабораторної роботи досліджено формати PDF, HTML та EPUB на прикладі одного електронного видання. Встановлено, що PDF зберігає фіксовану структуру сторінок, HTML забезпечує гнучке відображення вебконтенту, а досліджений EPUB 3.0 підтримує перекомпонування тексту та навігацію за розділами. Проаналізовано ZIP-контейнер, службові файли, метадані, перелік ресурсів, послідовність читання та три XHTML-документи. Результати дослідження і схему структури розміщено у персональному вебпортфоліо.</p>
+            <a href="#laboratory" class="button">До переліку лабораторних робіт</a>
+            <a href="index.html" class="button">На головну сторінку</a>
+        </section>
+
+    
+        <section id="epub-portfolio" class="card epub-section">
+
+            <h2>Лабораторна робота №10. Створення електронного видання EPUB</h2>
+
+            <p><strong>Мета роботи:</strong> створити невеликий EPUB-фрагмент
+                на основі матеріалів персонального портфоліо та засвоїти базовий
+                workflow XHTML/CSS/package/navigation.</p>
+
+            <div class="epub-components">
+                <article class="epub-component">
+                    <h3>Електронне видання</h3>
+                    <p>«Спортивне та цифрове портфоліо» — Богдан Кучарський.</p>
+                    <p>Формат: EPUB 3.0. Мова: українська. Компонування: reflowable.</p>
+                </article>
+                <article class="epub-component">
+                    <h3>Зміст</h3>
+                    <ol>
+                        <li>Обкладинка</li>
+                        <li>Інтерактивний зміст</li>
+                        <li>Про мене</li>
+                        <li>Проєкти та лабораторні роботи №4, №8, №9 та №10</li>
+                    </ol>
+                </article>
+            </div>
+
+            <figure>
+                <img src="epub-portfolio/EPUB/images/cover.jpg"
+                     alt="Обкладинка електронного видання Спортивне та цифрове портфоліо"
+                     style="max-width: 280px; width: 100%; height: auto;"
+                     loading="lazy">
+                <figcaption>Обкладинка електронного портфоліо</figcaption>
+            </figure>
+
+            <a href="publications/portfolio.epub"
+               class="button" download="portfolio.epub">
+                Завантажити електронне портфоліо EPUB
+            </a>
+
+            <p>Для читання завантаженого файлу можна скористатися Calibre
+                або іншим застосунком із підтримкою EPUB 3.</p>
+
+            <h3>Структура видання</h3>
+            <pre class="epub-tree" tabindex="0"><code>portfolio.epub
+├── mimetype
+├── META-INF/
+│   └── container.xml
+└── EPUB/
+    ├── package.opf
+    ├── text/
+    │   ├── cover.xhtml
+    │   ├── nav.xhtml
+    │   ├── about.xhtml
+    │   └── projects.xhtml
+    ├── styles/
+    │   └── book.css
+    └── images/
+        ├── cover.jpg
+        ├── lab4.png
+        ├── lab8.png
+        └── lab9.png</code></pre>
+
+            <p>У package.opf описано метадані, зокрема метадані доступності,
+                9 ресурсів manifest і 4 позиції spine. Навігація реалізована
+                у nav.xhtml. XHTML-документи використовують спільну таблицю
+                стилів, а зображення адаптуються до ширини екрана.</p>
+
+            <h3>Результати перевірки</h3>
+            <p>У Calibre перевірено відображення обкладинки, змісту, розділів,
+                ілюстрацій та внутрішніх гіперпосилань. Після виправлення
+                зауважень щодо CSS і метаданих доступності повторна автоматична
+                перевірка Calibre не виявила проблем.</p>
+
+            <h3>Висновок</h3>
+            <p>Створено фрагмент власного електронного видання у форматі EPUB 3.0,
+                підготовлено XHTML-документи, CSS, обкладинку, ілюстрації,
+                метадані та інтерактивний зміст. Готове видання перевірено
+                у Calibre та додано до персонального вебпортфоліо.</p>
+
+            <a href="#laboratory" class="button">До переліку лабораторних робіт</a>
+            <a href="index.html" class="button">На головну сторінку</a>
+        </section>
+
+        <!-- =====================================
+             ЛАБОРАТОРНА РОБОТА №11
+             REFLOWABLE LAYOUT ТА FIXED LAYOUT
+             ===================================== -->
+        <section id="lab11-layout" class="card epub-section">
+            <h2>Лабораторна робота №11. Reflowable Layout та Fixed Layout</h2>
+            <p><strong>Мета роботи:</strong> дослідити особливості адаптивного та фіксованого компонування електронних видань, оптимізувати reflowable EPUB і порівняти поведінку двох моделей верстання при зміні параметрів перегляду.</p>
+
+            <div class="epub-components">
+                <article class="epub-component">
+                    <h3>Reflowable Layout</h3>
+                    <p>Адаптивна модель, у якій текст автоматично перекомпоновується при зміні кегля шрифту та ширини області читання. Кількість екранних сторінок може змінюватися.</p>
+                    <p><strong>Результат:</strong> оптимізоване електронне портфоліо у форматі EPUB 3.0.</p>
+                </article>
+                <article class="epub-component">
+                    <h3>Fixed Layout</h3>
+                    <p>Фіксована модель, у якій взаємне розташування елементів сторінки зберігається. У створеному SVG-макеті композиція пропорційно масштабується.</p>
+                    <p><strong>Результат:</strong> демонстраційний HTML-макет із системою координат 600 × 800 px (не окремий EPUB).</p>
+                </article>
+            </div>
+
+            <h3>Хід виконання роботи</h3>
+            <ol>
+                <li>Створено резервну копію EPUB та його вихідних матеріалів.</li>
+                <li>Перевірено видання у Calibre при мінімальному, середньому (20 px) та збільшеному (48 px) кеглях.</li>
+                <li>Досліджено відображення тексту й ілюстрацій у широкому та вузькому вікнах.</li>
+                <li>Оптимізовано таблицю стилів <code>book.css</code> із використанням відносних одиниць вимірювання.</li>
+                <li>Явно визначено модель компонування у файлі <code>package.opf</code>.</li>
+                <li>Повторно упаковано видання за допомогою скрипту <code>create_epub.py</code>.</li>
+                <li>Виконано автоматизовану перевірку EPUB у Calibre та повторну перевірку відображення.</li>
+                <li>Створено демонстраційний Fixed Layout із використанням HTML, CSS та SVG.</li>
+                <li>Порівняно дві моделі компонування у звужених вікнах перегляду.</li>
+            </ol>
+
+            <h3>Оптимізація адаптивного компонування</h3>
+            <p>Для гнучкого масштабування тексту та ілюстрацій застосовано відносні одиниці <code>rem</code>, <code>em</code>, <code>%</code> і <code>vh</code>, а також правила перенесення тексту й адаптації до вузького екрана.</p>
+            <pre class="epub-code" tabindex="0" role="group" aria-label="Фрагмент оптимізованого CSS"><code>body {
+    font-size: 1rem;
+    line-height: 1.5;
+    overflow-wrap: break-word;
+}
+img {
+    max-width: 100%;
+    height: auto;
+}
+section {
+    margin-block: 1.5em;
+}</code></pre>
+            <p>У службовому документі <code>package.opf</code> визначено адаптивну модель:</p>
+            <pre class="epub-code" tabindex="0"><code>&lt;meta property="rendition:layout"&gt;reflowable&lt;/meta&gt;</code></pre>
+
+            <h3>Порівняння моделей компонування</h3>
+            <div class="table-wrapper" tabindex="0" role="region" aria-label="Порівняльна таблиця моделей компонування" style="overflow-x: auto;">
+                <table class="epub-table">
+                    <caption>Порівняльна характеристика Reflowable Layout та Fixed Layout</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Критерій</th>
+                            <th scope="col">Reflowable Layout</th>
+                            <th scope="col">Fixed Layout</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">Компонування</th><td>Адаптивне</td><td>Фіксоване</td></tr>
+                        <tr><th scope="row">Перенесення тексту</th><td>Автоматичне</td><td>Задані рядки у демонстраційному макеті</td></tr>
+                        <tr><th scope="row">Розмір шрифту</th><td>Змінюється читачем</td><td>У макеті масштабується разом зі сторінкою</td></tr>
+                        <tr><th scope="row">Розташування елементів</th><td>Залежить від доступного простору</td><td>Зберігаються відносні координати</td></tr>
+                        <tr><th scope="row">Кількість сторінок</th><td>Залежить від параметрів читання</td><td>Фіксована композиція сторінок</td></tr>
+                        <tr><th scope="row">Зображення</th><td>Адаптуються до доступної ширини</td><td>Масштабуються разом із композицією</td></tr>
+                        <tr><th scope="row">Вузький екран</th><td>Текст перекомпоновується</td><td>Текст може ставати дрібним</td></tr>
+                        <tr><th scope="row">Застосування</th><td>Книги, статті, підручники</td><td>Комікси, журнали, ілюстровані видання</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Результат практичного порівняння</h3>
+            <figure>
+                <img src="images/lab11.png"
+                     alt="Ліворуч — адаптивне електронне видання EPUB у Calibre, праворуч — демонстраційний макет Fixed Layout у Google Chrome"
+                     style="display: block; width: 100%; max-width: 100%; height: auto; margin: 0 auto;"
+                     loading="lazy">
+                <figcaption>Практичне порівняння моделей компонування електронних видань.</figcaption>
+            </figure>
+            <p>У Calibre зі зміною кегля й ширини вікна змінювалися перенесення рядків та розподіл матеріалу між екранними сторінками. У демонстраційному Fixed Layout текст опису зберіг три рядки, а розташування ілюстрації та інших елементів залишилося незмінним відносно сторінки.</p>
+
+            <h3>Виявлені особливості та результати перевірки</h3>
+            <p>До оптимізації при збільшеному кеглі інформаційний блок розділявся між сторінками, а перенесення ілюстрації могло залишати значний вільний простір. Після оновлення CSS повторно перевірено відображення тексту та ілюстрацій. У вузькому вікні зображення зберегли пропорції; автоматизована перевірка Calibre не виявила проблем. Компонування залежить також від налаштувань переглядача.</p>
+
+            <h3>Готові матеріали</h3>
+            <div class="epub-formats" role="group" aria-label="Матеріали лабораторної роботи №11">
+                <a href="publications/portfolio.epub" class="button" download="portfolio.epub">Завантажити оптимізований EPUB</a>
+                <a href="publications/fixed-layout.html" class="button" target="_blank" rel="noopener">Переглянути Fixed Layout</a>
+            </div>
+            <p class="small-text">EPUB можна відкрити в Calibre. Fixed Layout — окремий демонстраційний HTML/SVG-макет, який відкривається у браузері.</p>
+
+            <h3>Використані технології</h3>
+            <p>HTML, XHTML, CSS, XML, SVG, EPUB 3, Python, Visual Studio Code, Calibre та Google Chrome.</p>
+
+            <h3>Висновок</h3>
+            <p>У ході лабораторної роботи досліджено адаптивне та фіксоване компонування електронних видань, оптимізовано CSS і метадані EPUB та перевірено відображення при різних кеглях і ширині вікна. Створено демонстраційний макет Fixed Layout і здійснено практичне порівняння моделей. Встановлено, що Reflowable Layout забезпечує гнучке перекомпонування матеріалу, тоді як Fixed Layout зберігає авторську композицію. Результати дослідження представлено у персональному вебпортфоліо.</p>
+            <a href="#laboratory" class="button">До переліку лабораторних робіт</a>
+            <a href="index.html" class="button">На головну сторінку</a>
+        </section>
+
+        <!-- =====================================
+             ЛАБОРАТОРНА РОБОТА №12
+             ДОСТУПНІСТЬ ЕЛЕКТРОННИХ ВИДАНЬ
+             ===================================== -->
+        <section id="lab12-accessibility" class="card epub-section">
+            <h2>Лабораторна робота №12. Доступність електронних видань</h2>
+            <p><strong>Мета роботи:</strong> дослідити доступність вебпортфоліо та електронного видання EPUB, перевірити семантичну структуру, альтернативні описи зображень, контрастність, клавіатурну навігацію та доступність мультимедіа.</p>
+
+            <h3>Доступність мультимедійних елементів</h3>
+            <p>Для демонстрації використано відеофайл спортивної тематики. Відеопрогравач HTML5 має доступну назву, вбудовані елементи керування відтворенням та адаптивну ширину. Автоматичне відтворення не вмикається.</p>
+            <a href="#multimedia" class="button">Перейти до відеопрогравача</a>
+            <p>Під відеопрогравачем додано текстовий опис за допомогою HTML-елементів <code>details</code> та <code>summary</code>, які працюють без JavaScript і підтримують керування з клавіатури.</p>
+            <a href="#sport-description" class="button">Перейти до текстового опису</a>
+            <p class="small-text">Субтитри та повний транскрипт мовлення коментатора відсутні, тому повну відповідність вимогам доступності відеоматеріалу не підтверджено.</p>
+
+
+            <h3>Хід виконання роботи</h3>
+            <ol>
+                <li>Перевірено семантичну структуру заголовків вебпортфоліо та XHTML-документів EPUB.</li>
+                <li>Перевірено альтернативний текст зображень, клавіатурну навігацію та видимість фокуса.</li>
+                <li>Виміряно контрастність вибраних текстових елементів за допомогою Chrome DevTools.</li>
+                <li>Додано текстовий опис відеоматеріалу та перевірено роботу вебпортфоліо без JavaScript.</li>
+                <li>Виправлено посилання на результат лабораторної роботи №12 та відновлено зображення її картки.</li>
+                <li>Перевірено метадані доступності у файлі <code>package.opf</code> і повторно сформовано EPUB.</li>
+                <li>Виконано технічну перевірку EPUB у Calibre та перевірено відображення у Calibre E-book Viewer.</li>
+            </ol>
+
+            <h3 id="lab12-audit-heading">Результати аудиту доступності</h3>
+            <p id="lab12-audit-help">Порівняння стану до перевірки, проведених виправлень та отриманих результатів. На вузькому екрані таблицю можна прокручувати горизонтально, зокрема за допомогою клавіатури після переходу до неї клавішею Tab.</p>
+            <div class="table-wrapper lab12-audit-scroll" tabindex="0" role="region"
+                 aria-labelledby="lab12-audit-heading" aria-describedby="lab12-audit-help">
+                <table class="lab12-audit-table">
+                    <caption>Таблиця. Аудит доступності: до / виправлення / після</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Критерій</th>
+                            <th scope="col">До</th>
+                            <th scope="col">Виправлення або перевірка</th>
+                            <th scope="col">Після</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Структура заголовків і зображення</th>
+                            <td>Ієрархію заголовків та альтернативний текст не перевірено.</td>
+                            <td>Перевірено H1–H3 та атрибути alt на сайті й у XHTML-документах EPUB.</td>
+                            <td>Логічна структура; перевірені зображення мають альтернативний текст.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Клавіатурна навігація та фокус</th>
+                            <td>Не перевірено.</td>
+                            <td>Перевірено переходи клавішею Tab, активацію елементів та видимість фокуса.</td>
+                            <td>На перевірених елементах фокус помітний, навігація доступна з клавіатури.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Контрастність</th>
+                            <td>Не виміряно.</td>
+                            <td>Виміряно контрастність вибраних елементів у Chrome DevTools.</td>
+                            <td>Заголовок — 14,64:1; основний текст — 12,28:1 (AAA); текст кнопки — 5,39:1 (AA для звичайного тексту).</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Доступність відео</th>
+                            <td>Текстовий опис відсутній.</td>
+                            <td>Додано опис через details і summary; використано вбудовані елементи керування HTML5.</td>
+                            <td>Текстовий опис наявний. Субтитрів і повного транскрипту немає; доступність часткова.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Робота без JavaScript</th>
+                            <td>Кнопка результату ЛР №12 не працювала під час тестування.</td>
+                            <td>Виправлено HTML-посилання на розділ ЛР №12, повторено перевірку.</td>
+                            <td>Кнопка працює без JavaScript.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Зображення ЛР №12</th>
+                            <td>Зображення зникло після зміни картки.</td>
+                            <td>Відновлено тег img з альтернативним текстом.</td>
+                            <td>Відновлено відображення картки із зображенням.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Метадані EPUB</th>
+                            <td>Не перевірено в межах ЛР №12.</td>
+                            <td>Перевірено наявні метадані доступності у package.opf та повторно сформовано EPUB.</td>
+                            <td>Наявні категорії accessMode, accessModeSufficient, accessibilityFeature, accessibilityHazard та accessibilitySummary.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Адаптивність EPUB</th>
+                            <td>Не перевірено в межах ЛР №12.</td>
+                            <td>Перевірено видання в Calibre E-book Viewer зі зміною розміру тексту та вікна.</td>
+                            <td>Reflowable-компонування, зміст та ілюстрації працюють під час перевірки.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Технічна коректність EPUB</th>
+                            <td>Не перевірено після повторного формування.</td>
+                            <td>Запущено перевірку книги у редакторі Calibre.</td>
+                            <td>Проблем не знайдено в межах технічної перевірки Calibre.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Метадані та перевірка EPUB</h3>
+            <p>У файлі <code>package.opf</code> наявні метадані режимів сприйняття, особливостей доступності, потенційних небезпек та розгорнутий опис доступності. Видання використовує модель Reflowable Layout. Після повторного формування файлу Calibre повідомив: <strong>«Проблем не знайдено»</strong>.</p>
+            <a href="publications/portfolio.epub" class="button" download="portfolio.epub">Завантажити перевірене електронне видання EPUB</a>
+
+            <h3>Висновок</h3>
+            <p>У ході роботи проведено аудит доступності персонального вебпортфоліо та електронного видання EPUB. Перевірено семантичну структуру, альтернативний текст, контрастність, клавіатурну навігацію, роботу без JavaScript і метадані EPUB. Усунено виявлені проблеми з навігаційним посиланням та відображенням зображення ЛР №12. До відеоматеріалу додано загальний текстовий опис. Технічна перевірка EPUB у Calibre не виявила проблем.</p>
+            <p><strong>Обмеження:</strong> відеоматеріал не має субтитрів і повного транскрипту. Контрастність виміряно для вибраних елементів, а не для всіх станів і тем оформлення. Технічна перевірка Calibre не є повним аудитом доступності. Повну відповідність WCAG та EPUB Accessibility не підтверджено.</p>
+
+            <a href="#laboratory" class="button">До переліку лабораторних робіт</a>
+            <a href="index.html" class="button">На головну сторінку</a>
+        </section>
+
+
+        <!-- =====================================
+             ЛАБОРАТОРНА РОБОТА №13
+             ВАЛІДАЦІЯ, ТЕСТУВАННЯ ТА ОПТИМІЗАЦІЯ
+             ===================================== -->
+        <section id="lab13-validation" class="card epub-section">
+            <h2>Лабораторна робота №13. Валідація, тестування та оптимізація електронного видання</h2>
+            <p><strong>Мета роботи:</strong> провести технічний контроль якості вебпортфоліо та електронного видання EPUB, виявити й усунути помилки, оптимізувати ресурси та перевірити результати за допомогою валідаторів, програм читання і браузерних інструментів.</p>
+
+            <h3>Валідація HTML та CSS</h3>
+            <p>У W3C Nu HTML Checker перевірено index.html, about.html, skills.html, labs.html, contacts.html та fixed-layout.html. У файлі labs.html виявлено дев’ять помилок, пов’язаних із використанням атрибута <code>aria-label</code> на елементах <code>div</code> і <code>pre</code>. Після внесення виправлень повторна перевірка не показала помилок або попереджень.</p>
+            <p>Файли portfolio.css і book.css перевірено в W3C CSS Validator за профілем CSS3 + SVG. Помилок не знайдено. Для portfolio.css отримано 11 попереджень, пов’язаних з обмеженням статичної перевірки CSS-змінних.</p>
+
+            <h3>Перевірка електронного видання EPUB</h3>
+            <p>За допомогою EPUBCheck 5.4.0 проведено валідацію за правилами EPUB 3.4. Перевірено файл package.opf, перелік ресурсів manifest, послідовність читання spine, навігаційний документ nav.xhtml та посилання на XHTML-документи.</p>
+            <ul>
+                <li>Критичні помилки — 0.</li>
+                <li>Помилки — 0.</li>
+                <li>Попередження — 0.</li>
+                <li>Інформаційні повідомлення — 0.</li>
+            </ul>
+            <p>Електронне видання відкрито у Calibre і Thorium Reader. Перевірено відображення тексту та ілюстрацій, зміну розміру шрифту й перекомпонування матеріалу в режимі Reflowable Layout.</p>
+
+            <h3>Оптимізація розміру EPUB</h3>
+            <p>Після оптимізації ресурсів розмір контрольної копії EPUB зменшився з 924 792 до 727 643 байтів. Економія становить 197 149 байтів, або приблизно <strong>21,32%</strong>. Розмір файлу, збереженого в папці publications, становив 727 621 байт за результатом перевірки у PowerShell.</p>
+            <p>Оптимізований EPUB повторно пройшов перевірку EPUBCheck без помилок та попереджень. У Calibre перевірено відображення оптимізованої версії.</p>
+
+            <h3>Аудит Lighthouse та перевірка ресурсів</h3>
+            <p>Головну сторінку вебпортфоліо протестовано на локальному HTTP-сервері. Для поліпшення SEO додано метатег description. Помилку 404 при завантаженні favicon усунено шляхом правильного розміщення файлу. Під час фінального тесту отримано такі оцінки:</p>
+            <ul>
+                <li>Performance (продуктивність) — 100.</li>
+                <li>Accessibility (доступність) — 100.</li>
+                <li>Best Practices (найкращі практики) — 100.</li>
+                <li>SEO (пошукова оптимізація) — 100.</li>
+            </ul>
+            <figure class="lab13-illustration">
+                <img src="images/lab13.png" alt="Фінальний звіт Lighthouse для index.html: Performance, Accessibility, Best Practices та SEO — по 100 балів" loading="lazy">
+                <figcaption>Результати фінального аудиту головної сторінки у Chrome Lighthouse.</figcaption>
+            </figure>
+            <p>Під час фінальної перевірки головної сторінки у Console помилок не показано. У вкладці Network перевірені ресурси, зокрема favicon.svg, завантажено зі статусом 200 OK.</p>
+
+            <h3 id="lab13-audit-heading">Протокол технічного контролю якості</h3>
+            <p id="lab13-audit-help">Порівняння результатів до та після оптимізації. На вузькому екрані таблицю можна прокручувати горизонтально, зокрема клавіатурою після переходу до неї клавішею Tab.</p>
+            <div class="table-wrapper lab12-audit-scroll" tabindex="0" role="region" aria-labelledby="lab13-audit-heading" aria-describedby="lab13-audit-help">
+                <table class="lab12-audit-table">
+                    <caption>Протокол технічного контролю якості вебпортфоліо та EPUB</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Критерій</th>
+                            <th scope="col">До оптимізації</th>
+                            <th scope="col">Виконані дії</th>
+                            <th scope="col">Після оптимізації</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Валідація HTML (W3C)</th>
+                            <td>9 помилок у labs.html</td>
+                            <td>Виправлено використання aria-label на div та pre.</td>
+                            <td>0 помилок і 0 попереджень у перевірених HTML-файлах до інтеграції ЛР №13.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">CSS вебпортфоліо</th>
+                            <td>0 помилок; 11 попереджень</td>
+                            <td>Проаналізовано повідомлення про неможливість статичної перевірки CSS-змінних.</td>
+                            <td>0 помилок; 11 попереджень.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">CSS електронного видання</th>
+                            <td>Не перевірено в межах ЛР №13</td>
+                            <td>Перевірено book.css у W3C CSS Validator.</td>
+                            <td>0 помилок; попереджень не показано.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">EPUBCheck 5.4.0</th>
+                            <td>0 помилок; 0 попереджень</td>
+                            <td>Повторна валідація оптимізованого EPUB за правилами EPUB 3.4.</td>
+                            <td>0 критичних помилок, 0 помилок, 0 попереджень, 0 інформаційних повідомлень.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Структура manifest і spine</th>
+                            <td>Не перевірено в межах ЛР №13</td>
+                            <td>Перевірено перелік ресурсів і послідовність читання в package.opf.</td>
+                            <td>Структура пройшла технічну валідацію.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Навігація EPUB</th>
+                            <td>Не перевірено в межах ЛР №13</td>
+                            <td>Перевірено nav.xhtml і посилання на розділи.</td>
+                            <td>Наявний зміст з посиланнями на документи.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Calibre і Thorium Reader</th>
+                            <td>Початкова версія EPUB</td>
+                            <td>Перевірено відкриття видання, текст, ілюстрації та зміну кегля.</td>
+                            <td>Видання відкривається в обох програмах; перевірені фрагменти читабельні.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Розмір EPUB</th>
+                            <td>924 792 байти</td>
+                            <td>Оптимізовано ресурси й повторно перевірено EPUB.</td>
+                            <td>727 643 байти (контрольна копія); 727 621 байт (файл у publications).</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Performance (Lighthouse)</th>
+                            <td>100 Desktop; 98 Mobile</td>
+                            <td>Повторено тестування головної сторінки.</td>
+                            <td>100 у фінальному тесті.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Accessibility (Lighthouse)</th>
+                            <td>100</td>
+                            <td>Повторено автоматизований аудит.</td>
+                            <td>100 у фінальному тесті.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Best Practices (Lighthouse)</th>
+                            <td>96</td>
+                            <td>Виправлено шлях до favicon.</td>
+                            <td>100 у фінальному тесті.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">SEO (Lighthouse)</th>
+                            <td>90</td>
+                            <td>Додано метатег description.</td>
+                            <td>100 у фінальному тесті.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Console</th>
+                            <td>404: favicon</td>
+                            <td>Виправлено розташування та підключення favicon.</td>
+                            <td>На момент фінальної перевірки головної сторінки помилок у Console не показано.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Network</th>
+                            <td>Помилка завантаження favicon</td>
+                            <td>Повторно перевірено запити до ресурсів.</td>
+                            <td>Перевірені ресурси мають статус 200 OK.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="small-text"><strong>Обмеження:</strong> наведені показники Lighthouse стосуються конкретних тестувань головної сторінки на локальному сервері. Оцінка продуктивності може змінюватися, а автоматизований аудит не засвідчує повної відповідності всім вимогам доступності. Результати валідації HTML зафіксовано до додавання цього розділу; оновлений файл потрібно перевірити повторно.</p>
+
+            <h3>Готові матеріали</h3>
+            <div class="epub-formats" role="group" aria-label="Матеріали лабораторної роботи №13">
+                <a href="publications/portfolio.epub" class="button" download="portfolio.epub">Завантажити оптимізоване видання EPUB</a>
+            </div>
+
+            <h3>Висновок</h3>
+            <p>У ході лабораторної роботи проведено технічну перевірку персонального вебпортфоліо та електронного видання EPUB. Виправлено виявлені помилки HTML, перевірено CSS і структуру EPUB, протестовано видання у Calibre та Thorium Reader. Оптимізація ресурсів дозволила зменшити розмір EPUB приблизно на 21,32%. Повторна валідація EPUBCheck не виявила помилок і попереджень. Після додавання метаопису та виправлення підключення favicon під час фінального тестування головної сторінки Lighthouse отримано по 100 балів за всіма чотирма категоріями.</p>
+            <a href="#laboratory" class="button">До переліку лабораторних робіт</a>
+            <a href="index.html" class="button">На головну сторінку</a>
+        </section>
+
+
+
+        <!-- =====================================
+             ЛАБОРАТОРНА РОБОТА №14
+             ПІДСУМКОВЕ ЕЛЕКТРОННЕ ПОРТФОЛІО
+             ===================================== -->
+        <section id="lab14-portfolio" class="card epub-section">
+            <h2>Лабораторна робота №14. Підсумкове електронне портфоліо</h2>
+            <p><strong>Мета роботи:</strong> систематизувати результати навчальної діяльності, сформувати персональне електронне портфоліо, представити професійні компетентності та вибрані проєкти, провести фінальне тестування і підготувати вебвидання до публікації.</p>
+
+            <h3>Електронне резюме та структура портфоліо</h3>
+            <p>На головній сторінці представлено електронне резюме автора, відомості про освіту, професійні навички, використані цифрові інструменти, навчальні роботи, електронне видання EPUB та контактну інформацію. У розділі лабораторних робіт представлено картки з описами, ілюстраціями, отриманими компетентностями та посиланнями на результати.</p>
+
+            <h3>Найкращі навчальні проєкти</h3>
+            <p>Для демонстрації практичних навичок відібрано чотири проєкти, у кожному з яких описано власний внесок автора:</p>
+            <ul>
+                <li><a href="#colors">Колірна система вебпортфоліо</a>.</li>
+                <li><a href="#responsive">Адаптивна та респонсивна верстка</a>.</li>
+                <li><a href="#epub-portfolio">Створення електронного видання EPUB</a>.</li>
+                <li><a href="#lab13-validation">Валідація, тестування та оптимізація електронного видання</a>.</li>
+            </ul>
+            <a href="index.html#best-projects" class="button">Переглянути найкращі проєкти</a>
+
+            <h3>Адаптивність та доступність</h3>
+            <p>Головну сторінку протестовано у Chrome DevTools у режимах смартфона (390 × 844 px), планшета (768 × 1024 px) та комп’ютера (1440 × 900 px). Перевірено адаптивне відображення навігації, резюме та елементів керування, а також клавіатурну навігацію.</p>
+
+            <h3>Результати технічного контролю</h3>
+            <p>Під час перевірок 13 грудня 2026 року отримано такі результати:</p>
+            <ul>
+                <li>W3C Nu HTML Checker: index.html і labs.html — 0 помилок та 0 попереджень до інтеграції цього розділу.</li>
+                <li>W3C CSS Validator: portfolio.css — 0 помилок та 11 попереджень.</li>
+                <li>EPUBCheck 5.4.0: portfolio.epub — 0 критичних помилок, 0 помилок, 0 попереджень і 0 інформаційних повідомлень.</li>
+            </ul>
+            <p>Під час фінального аудиту головної сторінки на локальному сервері засобами Google Lighthouse отримано:</p>
+            <ul>
+                <li>Performance (продуктивність) — 100.</li>
+                <li>Accessibility (доступність) — 100.</li>
+                <li>Best Practices (найкращі практики) — 100.</li>
+                <li>SEO (пошукова оптимізація) — 100.</li>
+            </ul>
+            <p class="small-text">Оцінки Lighthouse характеризують конкретний автоматизований тест головної сторінки та не підтверджують повної відповідності всім вимогам доступності. Після інтеграції лабораторної роботи №14 необхідно повторно перевірити оновлений labs.html.</p>
+
+            <h3>Електронне видання та готові матеріали</h3>
+            <p>До портфоліо інтегровано електронне видання у форматі EPUB з адаптивним компонуванням Reflowable Layout, інтерактивним змістом, метаданими доступності та оптимізованими графічними ресурсами.</p>
+            <div class="epub-formats" role="group" aria-label="Матеріали лабораторної роботи №14">
+                <a href="index.html" class="button">Переглянути готове портфоліо</a>
+                <a href="publications/portfolio.epub" class="button" download="portfolio.epub">Завантажити електронне видання EPUB</a>
+                <a href="publications/fixed-layout.html" class="button">Переглянути демонстраційний макет Fixed Layout</a>
+            </div>
+
+            <h3>Публікація та презентація</h3>
+            <p>Підготовлено локальну версію портфоліо. Наступні етапи — публікація на GitHub Pages, перевірка опублікованого сайту та підготовка підсумкової презентації.</p>
+
+            <h3>Проміжний висновок</h3>
+            <p>У межах лабораторної роботи сформовано підсумкове персональне електронне портфоліо, систематизовано навчальні матеріали, представлено професійні компетентності та найкращі проєкти. Проведено перевірку адаптивності, клавіатурної навігації, HTML, CSS та EPUB, а також аудит головної сторінки. Отримані результати демонструють практичні навички створення, оформлення і тестування електронних видань. Публікація та презентація залишаються завершальними етапами роботи.</p>
+            <a href="#laboratory" class="button">До переліку лабораторних робіт</a>
+            <a href="index.html" class="button">На головну сторінку</a>
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         ПІДВАЛ САЙТУ
+         ===================================== -->
+
+    <footer>
+
+        <p>
+
+            © 2026 Богдан Кучарський.
+            Спортивне та цифрове портфоліо.
+
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
